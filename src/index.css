@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta Oficial Marina Refúgio (CORES.jpg) + Atmosfera Orgânica Contemporânea */
+  --marina-navy: #173F78;
+  --marina-navy-deep: #0B1F3F;
+  --marina-navy-dark: #071429;
+  --marina-cyan: #00A6DF;
+  --marina-cyan-light: #E6F7FD;
+  --marina-yellow: #FFDD00;
+  --marina-yellow-warm: #F59E0B;
+  --marina-sand: #F6F5F0;
+  --marina-sand-card: #EFECE4;
+  --marina-white: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Poppins", sans-serif;
+  overflow-x: hidden;
+  background-color: var(--marina-sand);
+  color: #0F172A;
+}
+
+.font-jakarta {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.font-poppins {
+  font-family: "Poppins", sans-serif;
+}
+
+.font-manrope {
+  font-family: "Manrope", sans-serif;
+}
+
+/* Degradê Pôr do Sol & Brisa do Guaíba para Títulos */
+.marina-gradient-sunset {
+  display: inline-block;
+  padding-right: 0.08em;
+  background: linear-gradient(95deg, #FFDD00 0%, #FFF3A1 45%, #38BDF8 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.marina-gradient-ocean {
+  display: inline-block;
+  padding-right: 0.08em;
+  background: linear-gradient(95deg, #173F78 0%, #00A6DF 60%, #173F78 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Navbar Orgânica Flutuante (Glassmorphic Pílula) */
+.marina-glass-nav {
+  background: rgba(11, 31, 63, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  box-shadow:
+    0 14px 36px rgba(7, 20, 41, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Botão Principal Sol / Dourado em Pílula (Squircle / Pill) */
+.marina-btn-sun {
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #FFDD00 0%, #FACC15 100%);
+  color: #0B1F3F;
+  font-weight: 800;
+  box-shadow: 0 14px 28px -6px rgba(255, 221, 0, 0.4);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.marina-btn-sun:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 20px 34px -6px rgba(255, 221, 0, 0.55);
+}
+
+/* Botão Oceano (#00A6DF -> #173F78) em Pílula */
+.marina-btn-ocean {
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #00A6DF 0%, #173F78 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 14px 28px -6px rgba(0, 166, 223, 0.35);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.marina-btn-ocean:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 20px 34px -6px rgba(0, 166, 223, 0.5);
+}
+
+/* Cards Orgânicos (Squircle 28px) */
+.marina-squircle-card {
+  border-radius: 28px;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.marina-squircle-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1F3F;
+}
+::-webkit-scrollbar-thumb {
+  background: #00A6DF;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFDD00;
+}
+

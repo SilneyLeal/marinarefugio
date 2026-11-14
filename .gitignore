@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+banco de imagens/
+Logo/
+*.docx
+CORES.jpg
+*.log
+.DS_Store
+*.local

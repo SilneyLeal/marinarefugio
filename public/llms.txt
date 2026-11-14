@@ -1,0 +1,30 @@
+# Marina Refúgio — Porto Alegre / RS (Orla do Rio Guaíba)
+
+> Natureza, Tranquilidade e Good Vibes à beira do Rio Guaíba em Porto Alegre/RS. Guarda náutica segura para lanchas, barcos, jet skis e motorhomes, planos para mensalistas e diaristas, e locação de espaço exclusivo à beira-rio para casamentos, aniversários e eventos corporativos.
+
+## Resumo Executivo
+- **Nome Oficial:** Marina Refúgio
+- **Responsáveis:** Cláudia e Fernando
+- **Localização:** Orla do Rio Guaíba — Porto Alegre, RS, Brasil (em área de preservação ambiental)
+- **Posicionamento:** Mais do que uma marina, uma segunda casa à beira do Guaíba com ambiente familiar, acolhedor, pôr do sol cinematográfico todos os dias, chimarrão, churrasco e integração com a natureza.
+- **Canal Oficial de Atendimento e Reservas:** WhatsApp Direto e Assistente Virtual 24h (Refúgio Virtual / Cloway).
+
+## Principais Serviços e Linhas de Atuação
+1. **Guarda Náutica & Apoio para Embarcações (Carro-Chefe):**
+   - Guarda segura em pavilhão coberto e pátio amplo para **Lanchas, Barcos, Jet Skis e Motorhomes**.
+   - **Operação de Rampa com Tratores Próprios:** Apoio completo com tratores New Holland de alta tração para descida e subida rápida e segura da embarcação na água.
+2. **Modalidades de Acesso e Planos:**
+   - **Mensalistas:** Vaga fixa para guarda de lancha, jet ski ou motorhome, apoio de rampa e uso livre da infraestrutura familiar da marina.
+   - **Diaristas:** Opção prática e sem burocracia para quem deseja descer sua embarcação ou passar o dia/final de semana navegando no Guaíba.
+   - **Acesso Individual / Day Use:** Para quem quer desacelerar à beira do Guaíba, curtir a praia de rio, fazer churrasco, tomar chimarrão e assistir ao pôr do sol em família.
+3. **Locação de Espaço para Eventos à Beira do Guaíba:**
+   - Espaço ao ar livre em meio à natureza e de frente para o pôr do sol no Rio Guaíba para **Casamentos, Aniversários, Festas de 15 Anos, Confraternizações e Eventos Corporativos**.
+   - **Infraestrutura Inclusa na Locação:** Área externa arborizada em estudo/área de preservação ambiental, estacionamento amplo privativo e infraestrutura completa de banheiros (liberdade total para o contratante personalizar buffet, tendas cristal, som e decoração).
+
+## Links Oficiais e Navegação
+- **Página Inicial:** `/`
+- **Galeria Completa de Fotos (39 registros):** `/fotos`
+- **Galeria de Vídeos & Entrevista na TV:** `/videos`
+- **Blog Oficial & Dicas Náuticas:** `/blog`
+- **Documentação Completa para IAs:** `/llms-full.txt`
+
