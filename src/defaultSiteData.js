@@ -29,14 +29,14 @@ export const DEFAULT_SITE_DATA = {
     ],
   },
   hero: {
-    badgeTop: 'PORTO ALEGRE • PASSEIOS DE LANCHA • GUARDA • EVENTOS • LOJA & OFICINA',
+    badgeTop: '',
     titleLine1: 'Passeio de lancha no Guaíba,',
     titleLine2: 'lazer, eventos e estrutura completa!',
     description:
       'Veja Porto Alegre de outro ângulo! Faça um passeio de lancha pelo Rio Guaíba, comemore seu evento à beira-rio, conte com nossa oficina de manutenção de barcos, loja náutica completa e guarda segura em ambiente familiar.',
     ctaText: 'Consultar Passeio de Lancha',
     secondaryCtaText: 'Orçar Espaço para Evento',
-    bgImage: '/images/galeria/foto-09.jpg',
+    bgImage: '/images/galeria/foto-25.jpg',
     quoteLine1: 'Mais do que uma marina, uma verdadeira segunda casa.',
     quoteLine2: 'O pôr do sol mais bonito do Guaíba em clima familiar.',
     avatars: ['/images/cliente3.webp', '/images/cliente2.webp', '/images/cliente1.webp'],

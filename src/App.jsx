@@ -410,58 +410,53 @@ export default function App() {
         </div>
       )}
 
-      {/* HERO SECTION (Organic Contemporary Full-Bleed Stage) */}
-      <section className="relative min-h-[92vh] flex flex-col justify-between overflow-hidden bg-[#071429] text-white">
-        {/* Background Image with Sunset & Ocean Gradient Overlay */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src={hero.bgImage || '/images/galeria/foto-09.jpg'}
-            alt="Pôr do sol no Rio Guaíba — Marina Refúgio"
-            className="w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#071429]/85 via-[#0B1F3F]/60 to-[#071429]/95" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071429]/85 via-transparent to-[#071429]/50" />
-        </div>
+      {/* HERO SECTION (Solar, Limpo e Arejado — Fundo Claro com Vitrine Fotográfica) */}
+      <section className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-b from-white via-[#FAF9F5] to-[#F6F5F0] text-[#0B1F3F]">
+        {/* Halo de luz suave azul-céu no topo direito */}
+        <div
+          className="pointer-events-none absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full opacity-35 blur-3xl"
+          style={{ background: 'radial-gradient(circle, rgba(0,166,223,0.28) 0%, rgba(255,221,0,0.10) 55%, transparent 75%)' }}
+        />
 
         {/* Header Harmônico: Logo Grande Fora da Nav + Barra Pill Nav ao Lado */}
         <header className="relative z-30 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5">
           <div className="flex items-center justify-between gap-4 sm:gap-6">
-            {/* Logo Livre e Destacada à Esquerda */}
-            <a href="#topo" className="flex items-center gap-3 group shrink-0">
+            {/* Logo Livre e Destacada à Esquerda (com contorno nítido para o fundo branco) */}
+            <a href="#topo" className="flex items-center gap-3.5 group shrink-0">
               <img
                 src="/images/logo-marina.png"
                 alt="Logo Marina Refúgio"
-                className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-white p-1 object-contain shadow-[0_10px_30px_rgba(0,0,0,0.45)] ring-4 ring-[#00A6DF]/40 group-hover:scale-105 group-hover:ring-[#FFDD00]/70 transition duration-300"
+                className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-white p-1 object-contain ring-2 ring-[#173F78]/20 shadow-[0_10px_28px_rgba(23,63,120,0.18)] group-hover:scale-105 group-hover:ring-[#00A6DF] transition duration-300"
               />
               <div className="hidden xl:block">
-                <span className="block font-extrabold text-lg tracking-tight text-white leading-none drop-shadow">
+                <span className="block font-extrabold text-lg tracking-tight text-[#173F78] leading-none">
                   Marina Refúgio
                 </span>
-                <span className="block text-[11px] text-[#FFDD00] font-bold tracking-wider uppercase mt-1">
+                <span className="block text-[11px] text-[#00A6DF] font-bold tracking-wider uppercase mt-1">
                   Rio Guaíba • Porto Alegre
                 </span>
               </div>
             </a>
 
-            {/* Barra de Navegação em Pílula Harmônica */}
+            {/* Barra de Navegação em Pílula Harmônica (Clara) */}
             <div className="marina-glass-nav flex-1 lg:flex-initial px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between lg:justify-end gap-4 sm:gap-6">
               <div className="xl:hidden">
-                <span className="block font-extrabold text-sm sm:text-base tracking-tight text-white leading-none">
+                <span className="block font-extrabold text-sm sm:text-base tracking-tight text-[#173F78] leading-none">
                   Marina Refúgio
                 </span>
-                <span className="block text-[9px] sm:text-[10px] text-[#FFDD00] font-semibold tracking-wider uppercase mt-0.5">
+                <span className="block text-[9px] sm:text-[10px] text-[#00A6DF] font-bold tracking-wider uppercase mt-0.5">
                   Rio Guaíba • Porto Alegre
                 </span>
               </div>
 
               {/* Desktop Nav */}
-              <nav className="hidden lg:flex items-center gap-5 text-xs font-bold text-white/90">
+              <nav className="hidden lg:flex items-center gap-5 text-xs font-bold text-[#173F78]/90">
                 {(header.navLinks || []).map((link, idx) => (
                   <a
                     key={idx}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className="hover:text-[#FFDD00] transition py-1 whitespace-nowrap"
+                    className="hover:text-[#00A6DF] transition py-1 whitespace-nowrap"
                   >
                     {link.label}
                   </a>
@@ -498,7 +493,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center cursor-pointer shrink-0"
+                className="lg:hidden w-10 h-10 rounded-full bg-[#173F78]/10 text-[#173F78] flex items-center justify-center cursor-pointer shrink-0"
                 aria-label="Abrir Menu"
               >
                 <i className={`fas ${mobileMenuOpen ? 'fa-times' : 'fa-bars'}`}></i>
@@ -508,29 +503,29 @@ export default function App() {
 
           {/* Mobile Dropdown */}
           {mobileMenuOpen && (
-            <div className="lg:hidden mt-2 rounded-[24px] bg-[#0B1F3F]/98 backdrop-blur-xl border border-white/15 p-5 space-y-3 shadow-2xl">
+            <div className="lg:hidden mt-2 rounded-[24px] bg-white/98 backdrop-blur-xl border border-[#173F78]/15 p-5 space-y-3 shadow-2xl">
               {(header.navLinks || []).map((link, idx) => (
                 <a
                   key={idx}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="block py-2 px-3 rounded-xl hover:bg-white/10 text-sm font-bold text-white"
+                  className="block py-2 px-3 rounded-xl hover:bg-[#F6F5F0] text-sm font-bold text-[#173F78]"
                 >
                   {link.label}
                 </a>
               ))}
-              <div className="pt-2 border-t border-white/10 flex flex-wrap gap-2">
+              <div className="pt-2 border-t border-slate-200 flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => navigateTo('photos')}
-                  className="flex-1 py-2.5 rounded-full bg-white/10 text-xs font-bold text-[#FFDD00]"
+                  className="flex-1 py-2.5 rounded-full bg-[#F6F5F0] text-xs font-bold text-[#173F78]"
                 >
                   📸 Galeria de Fotos
                 </button>
                 <button
                   type="button"
                   onClick={() => navigateTo('videos')}
-                  className="flex-1 py-2.5 rounded-full bg-white/10 text-xs font-bold text-[#00A6DF]"
+                  className="flex-1 py-2.5 rounded-full bg-[#00A6DF]/10 text-xs font-bold text-[#00A6DF]"
                 >
                   🎬 Vídeos & TV
                 </button>
@@ -540,28 +535,21 @@ export default function App() {
         </header>
 
         {/* Hero Center Content */}
-        <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-8 space-y-6">
-            {hero.badgeTop && (
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-[#FFDD00]/40 text-[#FFDD00] text-[11px] font-extrabold uppercase tracking-widest">
-                <span className="w-2 h-2 rounded-full bg-[#FFDD00] animate-ping" />
-                <span>{hero.badgeTop}</span>
-              </div>
-            )}
-
-            <h1 className="text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-tight leading-[1.04]">
-              <span className="block text-white">{hero.titleLine1}</span>
-              <span className="marina-gradient-sunset font-serif-editorial italic font-normal text-5xl sm:text-7xl lg:text-[5rem]">
+        <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-8 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-7 space-y-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight leading-[1.06] text-[#0B1F3F]">
+              <span className="block">{hero.titleLine1}</span>
+              <span className="marina-gradient-ocean font-serif-editorial italic font-normal text-5xl sm:text-6xl lg:text-[4.5rem]">
                 {hero.titleLine2}
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-white/85 max-w-2xl leading-relaxed font-normal">
+            <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed font-normal">
               {hero.description}
             </p>
 
             {/* Dual CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
               {activeClowayModel ? (
                 <>
                   <button
@@ -583,9 +571,9 @@ export default function App() {
                         'Olá! Quero saber sobre a locação do espaço para eventos à beira do Guaíba.'
                       )
                     }
-                    className="px-7 py-4 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white font-bold text-sm sm:text-base transition cursor-pointer inline-flex items-center"
+                    className="px-7 py-4 rounded-full bg-white hover:bg-[#173F78] border-2 border-[#173F78]/20 hover:border-[#173F78] text-[#173F78] hover:text-white font-bold text-sm sm:text-base transition cursor-pointer inline-flex items-center shadow-sm"
                   >
-                    <i className="fas fa-glass-cheers mr-2.5 text-[#FFDD00]"></i>
+                    <i className="fas fa-glass-cheers mr-2.5 text-[#00A6DF]"></i>
                     {hero.secondaryCtaText || 'Orçar Espaço para Evento'}
                   </button>
                 </>
@@ -608,9 +596,9 @@ export default function App() {
                     )}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-7 py-4 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white font-bold text-sm sm:text-base transition inline-flex items-center"
+                    className="px-7 py-4 rounded-full bg-white hover:bg-[#173F78] border-2 border-[#173F78]/20 hover:border-[#173F78] text-[#173F78] hover:text-white font-bold text-sm sm:text-base transition inline-flex items-center shadow-sm"
                   >
-                    <i className="fas fa-glass-cheers mr-2.5 text-[#FFDD00]"></i>
+                    <i className="fas fa-glass-cheers mr-2.5 text-[#00A6DF]"></i>
                     {hero.secondaryCtaText || 'Orçar Espaço para Evento'}
                   </a>
                 </>
@@ -618,73 +606,82 @@ export default function App() {
             </div>
 
             {/* Quick Portal Pills for /fotos and /videos */}
-            <div className="pt-2 flex flex-wrap items-center gap-3 text-xs">
+            <div className="pt-1 flex flex-wrap items-center gap-3 text-xs">
               <button
                 type="button"
                 onClick={() => navigateTo('photos')}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0B1F3F]/80 hover:bg-[#00A6DF] border border-white/20 text-white font-bold transition cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#00A6DF] border border-slate-200 hover:border-[#00A6DF] text-[#173F78] hover:text-white font-bold transition cursor-pointer shadow-sm"
               >
-                <i className="fas fa-camera text-[#FFDD00]"></i>
+                <i className="fas fa-camera text-[#00A6DF] group-hover:text-white"></i>
                 Explorar 39 Fotos Reais (/fotos)
               </button>
               <button
                 type="button"
                 onClick={() => navigateTo('videos')}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0B1F3F]/80 hover:bg-[#00A6DF] border border-white/20 text-white font-bold transition cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#00A6DF] border border-slate-200 hover:border-[#00A6DF] text-[#173F78] hover:text-white font-bold transition cursor-pointer shadow-sm"
               >
-                <i className="fas fa-play-circle text-[#FFDD00]"></i>
+                <i className="fas fa-play-circle text-[#00A6DF]"></i>
                 Assistir Entrevista na TV & Vídeos (/videos)
               </button>
             </div>
           </div>
 
-          {/* Right Floating Glass Card */}
-          <div className="lg:col-span-4">
-            <div className="bg-[#0B1F3F]/80 backdrop-blur-xl border border-white/20 rounded-[28px] p-6 shadow-2xl space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="flex -space-x-2.5">
-                  {(hero.avatars || []).map((av, i) => (
-                    <img
-                      key={i}
-                      src={av}
-                      alt="Frequentador Marina Refúgio"
-                      className="w-10 h-10 rounded-full border-2 border-[#FFDD00] object-cover"
-                    />
-                  ))}
-                </div>
-                <div>
-                  <div className="flex text-[#FFDD00] text-xs">
-                    <i className="fas fa-star"></i>
-                    <i className="fas fa-star"></i>
-                    <i className="fas fa-star"></i>
-                    <i className="fas fa-star"></i>
-                    <i className="fas fa-star"></i>
-                  </div>
-                  <span className="text-[11px] text-white/80 font-semibold">
-                    Natureza • Tranquilidade • Good Vibes
-                  </span>
-                </div>
+          {/* Right Luminous Photo Showcase (Clean, Sunny, No Heavy Dark Overlay) */}
+          <div className="lg:col-span-5">
+            <div className="relative rounded-[32px] overflow-hidden shadow-[0_24px_60px_rgba(23,63,120,0.16)] border-4 border-white bg-white">
+              <div className="relative h-[340px] sm:h-[420px] overflow-hidden">
+                <img
+                  src={hero.bgImage || '/images/galeria/foto-25.jpg'}
+                  alt="Passeio de lancha no Rio Guaíba — Marina Refúgio"
+                  className="w-full h-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3F]/65 via-transparent to-transparent" />
               </div>
 
-              <blockquote className="text-sm text-white/95 italic leading-relaxed border-l-2 border-[#FFDD00] pl-3">
-                “{hero.quoteLine1}”
-                <span className="block text-xs text-[#00A6DF] not-italic font-bold mt-1">
-                  {hero.quoteLine2}
-                </span>
-              </blockquote>
+              {/* Clean Floating Info Strip inside showcase */}
+              <div className="p-5 sm:p-6 bg-white space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex -space-x-2">
+                      {(hero.avatars || []).map((av, i) => (
+                        <img
+                          key={i}
+                          src={av}
+                          alt="Frequentador Marina Refúgio"
+                          className="w-8 h-8 rounded-full border-2 border-white shadow object-cover"
+                        />
+                      ))}
+                    </div>
+                    <div className="flex text-[#F59E0B] text-xs">
+                      <i className="fas fa-star"></i>
+                      <i className="fas fa-star"></i>
+                      <i className="fas fa-star"></i>
+                      <i className="fas fa-star"></i>
+                      <i className="fas fa-star"></i>
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-bold text-[#00A6DF]">
+                    Natureza • Good Vibes
+                  </span>
+                </div>
 
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/15 text-center">
-                <div className="p-2 rounded-2xl bg-white/5">
-                  <span className="block text-base font-extrabold text-[#FFDD00]">Lanchas</span>
-                  <span className="text-[10px] text-white/70">& Jet Skis</span>
-                </div>
-                <div className="p-2 rounded-2xl bg-white/5">
-                  <span className="block text-base font-extrabold text-[#00A6DF]">Rampa</span>
-                  <span className="text-[10px] text-white/70">Trator Próprio</span>
-                </div>
-                <div className="p-2 rounded-2xl bg-white/5">
-                  <span className="block text-base font-extrabold text-[#FFDD00]">Eventos</span>
-                  <span className="text-[10px] text-white/70">Beira-Rio</span>
+                <p className="text-xs sm:text-sm text-slate-600 italic leading-snug">
+                  “{hero.quoteLine1}”
+                </p>
+
+                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center">
+                  <div className="p-2 rounded-xl bg-[#F6F5F0]">
+                    <span className="block text-xs font-extrabold text-[#173F78]">Passeios</span>
+                    <span className="text-[10px] text-slate-500">de Lancha</span>
+                  </div>
+                  <div className="p-2 rounded-xl bg-[#F6F5F0]">
+                    <span className="block text-xs font-extrabold text-[#00A6DF]">Oficina</span>
+                    <span className="text-[10px] text-slate-500">& Loja Náutica</span>
+                  </div>
+                  <div className="p-2 rounded-xl bg-[#F6F5F0]">
+                    <span className="block text-xs font-extrabold text-[#173F78]">Eventos</span>
+                    <span className="text-[10px] text-slate-500">Beira-Rio</span>
+                  </div>
                 </div>
               </div>
             </div>
