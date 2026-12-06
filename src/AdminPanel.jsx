@@ -219,16 +219,17 @@ export default function AdminPanel({
 
   const sections = [
     { id: 'hero', label: '1. Topo, Menu & Hero', icon: 'fas fa-home' },
-    { id: 'about', label: '2. Sobre a Marina (Cards)', icon: 'fas fa-water' },
-    { id: 'nautical', label: '3. Guarda Náutica (70%)', icon: 'fas fa-anchor' },
-    { id: 'events', label: '4. Espaço Eventos (30%)', icon: 'fas fa-glass-cheers' },
-    { id: 'plans', label: '5. Modalidades & Planos', icon: 'fas fa-tags' },
-    { id: 'photos', label: '6. Aba Fotos (/fotos)', icon: 'fas fa-images' },
-    { id: 'videos', label: '7. Aba Vídeos & TV (/videos)', icon: 'fas fa-video' },
-    { id: 'blog', label: '8. Aba Blog (/blog)', icon: 'fas fa-newspaper' },
-    { id: 'testimonials', label: '9. Depoimentos & Mapa', icon: 'fas fa-comments' },
-    { id: 'footer', label: '10. Rodapé & Efeito Areia', icon: 'fas fa-shoe-prints' },
-    { id: 'security', label: '11. Senhas & Agente Clô', icon: 'fas fa-shield-alt' },
+    { id: 'services', label: '2. Passeios, Oficina & Loja', icon: 'fas fa-ship' },
+    { id: 'about', label: '3. Sobre a Marina (Cards)', icon: 'fas fa-water' },
+    { id: 'nautical', label: '4. Guarda Náutica (70%)', icon: 'fas fa-anchor' },
+    { id: 'events', label: '5. Espaço Eventos (30%)', icon: 'fas fa-glass-cheers' },
+    { id: 'plans', label: '6. Modalidades & Planos', icon: 'fas fa-tags' },
+    { id: 'photos', label: '7. Aba Fotos (/fotos)', icon: 'fas fa-images' },
+    { id: 'videos', label: '8. Aba Vídeos & TV (/videos)', icon: 'fas fa-video' },
+    { id: 'blog', label: '9. Aba Blog (/blog)', icon: 'fas fa-newspaper' },
+    { id: 'testimonials', label: '10. Depoimentos & Mapa', icon: 'fas fa-comments' },
+    { id: 'footer', label: '11. Rodapé & Efeito Areia', icon: 'fas fa-shoe-prints' },
+    { id: 'security', label: '12. Senhas & Agente Clô', icon: 'fas fa-shield-alt' },
   ]
 
   return (
@@ -590,7 +591,190 @@ export default function AdminPanel({
             </div>
           )}
 
-          {/* 2. SOBRE A MARINA */}
+          {/* 2. PASSEIOS, OFICINA & LOJA */}
+          {activeSection === 'services' && (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <h2 className="text-xl font-extrabold text-[#FFDD00]">
+                  2. Vitrine Comercial (Passeio, Eventos, Oficina & Loja)
+                </h2>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSiteData({
+                      ...siteData,
+                      servicesShowcase: {
+                        ...siteData.servicesShowcase,
+                        items: [
+                          ...(siteData.servicesShowcase?.items || []),
+                          {
+                            id: 'srv-' + Date.now(),
+                            badge: 'NOVO SERVIÇO',
+                            title: 'Novo Serviço Marina',
+                            desc: 'Descrição comercial do serviço.',
+                            img: '/images/galeria/foto-25.jpg',
+                            ctaText: 'Consultar no WhatsApp',
+                            whatsappMsg: 'Olá! Gostaria de saber mais sobre este serviço.',
+                          },
+                        ],
+                      },
+                    })
+                  }
+                  className="px-4 py-2 rounded-full bg-[#FFDD00] text-[#0B1F3F] text-xs font-extrabold cursor-pointer"
+                >
+                  + Adicionar Card na Vitrine
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-white/80 mb-1">Subtítulo da Vitrine</label>
+                  <input
+                    type="text"
+                    value={siteData.servicesShowcase?.subtitleTop || ''}
+                    onChange={(e) =>
+                      setSiteData({
+                        ...siteData,
+                        servicesShowcase: {
+                          ...siteData.servicesShowcase,
+                          subtitleTop: e.target.value,
+                        },
+                      })
+                    }
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#071429] border border-white/15 text-sm text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-white/80 mb-1">Título da Vitrine</label>
+                  <input
+                    type="text"
+                    value={siteData.servicesShowcase?.titleMain || ''}
+                    onChange={(e) =>
+                      setSiteData({
+                        ...siteData,
+                        servicesShowcase: {
+                          ...siteData.servicesShowcase,
+                          titleMain: e.target.value,
+                        },
+                      })
+                    }
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#071429] border border-white/15 text-sm text-white"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                {(siteData.servicesShowcase?.items || []).map((srv, idx) => (
+                  <div
+                    key={srv.id || idx}
+                    className="p-4 rounded-2xl bg-[#071429] border border-white/10 space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-[#FFDD00]">
+                        Card #{idx + 1}: {srv.title}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = siteData.servicesShowcase.items.filter((_, i) => i !== idx)
+                          setSiteData({
+                            ...siteData,
+                            servicesShowcase: { ...siteData.servicesShowcase, items: next },
+                          })
+                        }}
+                        className="text-xs text-red-400 hover:underline cursor-pointer"
+                      >
+                        Remover
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <input
+                        type="text"
+                        value={srv.badge}
+                        onChange={(e) => {
+                          const next = [...siteData.servicesShowcase.items]
+                          next[idx] = { ...next[idx], badge: e.target.value }
+                          setSiteData({
+                            ...siteData,
+                            servicesShowcase: { ...siteData.servicesShowcase, items: next },
+                          })
+                        }}
+                        className="px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                        placeholder="Selo (ex: PASSEIO NO GUAÍBA)"
+                      />
+                      <input
+                        type="text"
+                        value={srv.title}
+                        onChange={(e) => {
+                          const next = [...siteData.servicesShowcase.items]
+                          next[idx] = { ...next[idx], title: e.target.value }
+                          setSiteData({
+                            ...siteData,
+                            servicesShowcase: { ...siteData.servicesShowcase, items: next },
+                          })
+                        }}
+                        className="px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                        placeholder="Título"
+                      />
+                      <input
+                        type="text"
+                        value={srv.ctaText}
+                        onChange={(e) => {
+                          const next = [...siteData.servicesShowcase.items]
+                          next[idx] = { ...next[idx], ctaText: e.target.value }
+                          setSiteData({
+                            ...siteData,
+                            servicesShowcase: { ...siteData.servicesShowcase, items: next },
+                          })
+                        }}
+                        className="px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                        placeholder="Texto do Botão"
+                      />
+                    </div>
+                    <textarea
+                      rows={2}
+                      value={srv.desc}
+                      onChange={(e) => {
+                        const next = [...siteData.servicesShowcase.items]
+                        next[idx] = { ...next[idx], desc: e.target.value }
+                        setSiteData({
+                          ...siteData,
+                          servicesShowcase: { ...siteData.servicesShowcase, items: next },
+                        })
+                      }}
+                      className="w-full px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* Loja Náutica Items */}
+              <div className="p-4 rounded-2xl bg-[#071429] border border-[#00A6DF]/30 space-y-3">
+                <h3 className="text-sm font-extrabold text-[#00A6DF]">
+                  Itens da Loja Náutica (1 por linha)
+                </h3>
+                <textarea
+                  rows={6}
+                  value={(siteData.workshopAndStoreSection?.store?.items || []).join('\n')}
+                  onChange={(e) =>
+                    setSiteData({
+                      ...siteData,
+                      workshopAndStoreSection: {
+                        ...siteData.workshopAndStoreSection,
+                        store: {
+                          ...siteData.workshopAndStoreSection?.store,
+                          items: e.target.value.split('\n'),
+                        },
+                      },
+                    })
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                />
+              </div>
+            </div>
+          )}
+
+          {/* SOBRE A MARINA */}
           {activeSection === 'about' && (
             <div className="space-y-6">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">

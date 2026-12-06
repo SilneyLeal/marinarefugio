@@ -292,6 +292,8 @@ export default function App() {
   const whatsappNumber = siteData.whatsappNumber || '5551999009900'
   const header = siteData.header || {}
   const hero = siteData.hero || {}
+  const servicesShowcase = siteData.servicesShowcase || {}
+  const workshopAndStoreSection = siteData.workshopAndStoreSection || {}
   const about = siteData.about || {}
   const nauticalSection = siteData.nauticalSection || {}
   const eventsSection = siteData.eventsSection || {}
@@ -421,74 +423,87 @@ export default function App() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#071429]/85 via-transparent to-[#071429]/50" />
         </div>
 
-        {/* Floating Pill Navbar */}
+        {/* Header Harmônico: Logo Grande Fora da Nav + Barra Pill Nav ao Lado */}
         <header className="relative z-30 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5">
-          <div className="marina-glass-nav px-4 sm:px-7 py-3 flex items-center justify-between gap-4">
-            <a href="#topo" className="flex items-center gap-3 group">
+          <div className="flex items-center justify-between gap-4 sm:gap-6">
+            {/* Logo Livre e Destacada à Esquerda */}
+            <a href="#topo" className="flex items-center gap-3 group shrink-0">
               <img
                 src="/images/logo-marina.png"
                 alt="Logo Marina Refúgio"
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-0.5 object-contain shadow-md group-hover:scale-105 transition"
+                className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-white p-1 object-contain shadow-[0_10px_30px_rgba(0,0,0,0.45)] ring-4 ring-[#00A6DF]/40 group-hover:scale-105 group-hover:ring-[#FFDD00]/70 transition duration-300"
               />
-              <div>
-                <span className="block font-extrabold text-base sm:text-lg tracking-tight text-white leading-none">
+              <div className="hidden xl:block">
+                <span className="block font-extrabold text-lg tracking-tight text-white leading-none drop-shadow">
                   Marina Refúgio
                 </span>
-                <span className="block text-[10px] sm:text-[11px] text-[#FFDD00] font-semibold tracking-wider uppercase mt-0.5">
+                <span className="block text-[11px] text-[#FFDD00] font-bold tracking-wider uppercase mt-1">
                   Rio Guaíba • Porto Alegre
                 </span>
               </div>
             </a>
 
-            {/* Desktop Nav */}
-            <nav className="hidden lg:flex items-center gap-6 text-xs font-bold text-white/90">
-              {(header.navLinks || []).map((link, idx) => (
-                <a
-                  key={idx}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className="hover:text-[#FFDD00] transition py-1"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
+            {/* Barra de Navegação em Pílula Harmônica */}
+            <div className="marina-glass-nav flex-1 lg:flex-initial px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between lg:justify-end gap-4 sm:gap-6">
+              <div className="xl:hidden">
+                <span className="block font-extrabold text-sm sm:text-base tracking-tight text-white leading-none">
+                  Marina Refúgio
+                </span>
+                <span className="block text-[9px] sm:text-[10px] text-[#FFDD00] font-semibold tracking-wider uppercase mt-0.5">
+                  Rio Guaíba • Porto Alegre
+                </span>
+              </div>
 
-            {/* Right CTA */}
-            <div className="hidden sm:flex items-center gap-2.5">
-              {activeClowayModel ? (
-                <button
-                  type="button"
-                  onClick={() =>
-                    openClowayWithPrompt('Olá! Gostaria de informações sobre a Marina Refúgio.')
-                  }
-                  className="marina-btn-sun px-5 py-2.5 text-xs"
-                >
-                  <i className="fas fa-comments mr-2"></i>
-                  Falar com {assistantName}
-                </button>
-              ) : (
-                <a
-                  href={getWhatsAppLink()}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="marina-btn-sun px-5 py-2.5 text-xs"
-                >
-                  <i className="fab fa-whatsapp mr-2 text-base"></i>
-                  {header.ctaText || 'Falar no WhatsApp'}
-                </a>
-              )}
+              {/* Desktop Nav */}
+              <nav className="hidden lg:flex items-center gap-5 text-xs font-bold text-white/90">
+                {(header.navLinks || []).map((link, idx) => (
+                  <a
+                    key={idx}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className="hover:text-[#FFDD00] transition py-1 whitespace-nowrap"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+
+              {/* Right CTA */}
+              <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+                {activeClowayModel ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openClowayWithPrompt('Olá! Gostaria de informações sobre a Marina Refúgio.')
+                    }
+                    className="marina-btn-sun px-5 py-2.5 text-xs"
+                  >
+                    <i className="fas fa-comments mr-2"></i>
+                    Falar com {assistantName}
+                  </button>
+                ) : (
+                  <a
+                    href={getWhatsAppLink()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="marina-btn-sun px-5 py-2.5 text-xs"
+                  >
+                    <i className="fab fa-whatsapp mr-2 text-base"></i>
+                    {header.ctaText || 'Falar no WhatsApp'}
+                  </a>
+                )}
+              </div>
+
+              {/* Mobile Menu Button */}
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center cursor-pointer shrink-0"
+                aria-label="Abrir Menu"
+              >
+                <i className={`fas ${mobileMenuOpen ? 'fa-times' : 'fa-bars'}`}></i>
+              </button>
             </div>
-
-            {/* Mobile Menu Button */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center cursor-pointer"
-              aria-label="Abrir Menu"
-            >
-              <i className={`fas ${mobileMenuOpen ? 'fa-times' : 'fa-bars'}`}></i>
-            </button>
           </div>
 
           {/* Mobile Dropdown */}
@@ -553,13 +568,13 @@ export default function App() {
                     type="button"
                     onClick={() =>
                       openClowayWithPrompt(
-                        'Olá! Quero consultar disponibilidade de vaga náutica (lancha, jet ski ou motorhome) ou diária.'
+                        'Olá! Quero saber sobre horários e valores do Passeio de Lancha no Guaíba.'
                       )
                     }
                     className="marina-btn-sun px-7 py-4 text-sm sm:text-base"
                   >
-                    <i className="fas fa-anchor mr-2.5"></i>
-                    {hero.ctaText || 'Consultar Vaga ou Diária'}
+                    <i className="fas fa-ship mr-2.5"></i>
+                    {hero.ctaText || 'Consultar Passeio de Lancha'}
                   </button>
                   <button
                     type="button"
@@ -578,14 +593,14 @@ export default function App() {
                 <>
                   <a
                     href={getWhatsAppLink(
-                      'Olá Cláudia e Fernando! Vim pelo site da Marina Refúgio e gostaria de consultar disponibilidade sobre Guarda Náutica / Plano Diarista.'
+                      'Olá Cláudia e Fernando! Vim pelo site da Marina Refúgio e gostaria de consultar horários e valores para o Passeio de Lancha no Guaíba.'
                     )}
                     target="_blank"
                     rel="noreferrer"
                     className="marina-btn-sun px-7 py-4 text-sm sm:text-base"
                   >
                     <i className="fab fa-whatsapp mr-2.5 text-lg"></i>
-                    {hero.ctaText || 'Consultar Vaga ou Diária'}
+                    {hero.ctaText || 'Consultar Passeio de Lancha'}
                   </a>
                   <a
                     href={getWhatsAppLink(
@@ -673,6 +688,89 @@ export default function App() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 0.5: VITRINE COMERCIAL IMEDIATA — O QUE A MARINA OFERECE */}
+      <section id="servicos" className="py-16 sm:py-20 px-4 sm:px-8 bg-[#071429] text-white border-t border-white/10">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFDD00]/15 border border-[#FFDD00]/40 text-[#FFDD00] text-xs font-extrabold uppercase tracking-widest mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FFDD00]" />
+                {servicesShowcase.subtitleTop || 'Tudo em um só lugar à beira do Rio Guaíba'}
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+                {servicesShowcase.titleMain || 'O que a Marina Refúgio oferece'}
+              </h2>
+              <p className="text-white/75 text-sm sm:text-base mt-2 max-w-2xl">
+                {servicesShowcase.description}
+              </p>
+            </div>
+            <a
+              href="#nautica"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#00A6DF]/50 text-[#00A6DF] hover:bg-[#00A6DF] hover:text-white text-xs font-extrabold transition shrink-0"
+            >
+              <i className="fas fa-anchor"></i>
+              Ver também Guarda Náutica & Rampa
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {(servicesShowcase.items || []).map((srv, idx) => (
+              <div
+                key={srv.id || idx}
+                className="group bg-[#0B1F3F] rounded-[28px] overflow-hidden border border-[#00A6DF]/25 hover:border-[#FFDD00] shadow-xl flex flex-col justify-between transition duration-300 hover:-translate-y-1.5"
+              >
+                <div>
+                  <div className="relative h-52 overflow-hidden bg-slate-900">
+                    <img
+                      src={srv.img}
+                      alt={srv.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3F] via-transparent to-transparent" />
+                    <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#071429]/90 border border-[#FFDD00]/40 text-[#FFDD00] text-[10px] font-extrabold uppercase tracking-wider">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#FFDD00]" />
+                      {srv.badge}
+                    </span>
+                  </div>
+                  <div className="p-5 sm:p-6">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-white group-hover:text-[#FFDD00] transition mb-2">
+                      {srv.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
+                      {srv.desc}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-5 sm:px-6 pb-6">
+                  {activeClowayModel ? (
+                    <button
+                      type="button"
+                      onClick={() => openClowayWithPrompt(srv.whatsappMsg || srv.title)}
+                      className="w-full py-3 rounded-full bg-[#FFDD00] hover:bg-[#facc15] text-[#0B1F3F] text-xs font-extrabold transition cursor-pointer shadow"
+                    >
+                      <i className="fas fa-comments mr-1.5"></i>
+                      {srv.ctaText || 'Consultar Agora'}
+                    </button>
+                  ) : (
+                    <a
+                      href={getWhatsAppLink(srv.whatsappMsg)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-full py-3 rounded-full bg-[#FFDD00] hover:bg-[#facc15] text-[#0B1F3F] text-xs font-extrabold transition inline-flex items-center justify-center gap-2 shadow"
+                    >
+                      <i className="fab fa-whatsapp text-sm"></i>
+                      {srv.ctaText || 'Consultar no WhatsApp'}
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -845,6 +943,142 @@ export default function App() {
                   >
                     <i className="fab fa-whatsapp mr-2 text-lg"></i>
                     {nauticalSection.ctaText || 'Solicitar Orçamento de Vaga Náutica'}
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2.5: OFICINA NÁUTICA & LOJA DE ACESSÓRIOS (Visual fiel aos cards da campanha) */}
+      <section id="oficina-loja" className="py-20 sm:py-24 px-4 sm:px-8 bg-[#071429] text-white border-t border-white/10">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00A6DF]/15 border border-[#00A6DF]/40 text-[#00A6DF] text-xs font-extrabold uppercase tracking-widest mb-3">
+              <i className="fas fa-tools"></i>
+              {workshopAndStoreSection.subtitleTop || 'Estrutura completa para quem navega'}
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
+              {workshopAndStoreSection.titleMain || 'Oficina & Loja Náutica'}
+            </h2>
+            <p className="text-white/75 text-sm sm:text-base leading-relaxed">
+              {workshopAndStoreSection.description}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Oficina Náutica Card */}
+            <div className="lg:col-span-5 bg-[#0B1F3F] rounded-[32px] border border-[#00A6DF]/30 overflow-hidden shadow-2xl flex flex-col justify-between p-6 sm:p-8">
+              <div>
+                <div className="relative h-60 rounded-[22px] overflow-hidden border border-white/15 mb-6">
+                  <img
+                    src={workshopAndStoreSection.workshop?.img || '/images/galeria/foto-19.jpg'}
+                    alt={workshopAndStoreSection.workshop?.title || 'Oficina Náutica'}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/5 border border-[#FFDD00]/40 text-[#FFDD00] text-[10px] font-extrabold uppercase tracking-wider mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FFDD00]" />
+                  {workshopAndStoreSection.workshop?.badge || 'OFICINA NÁUTICA'}
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                  {workshopAndStoreSection.workshop?.title || 'Manutenção de barcos'}
+                </h3>
+                <p className="text-sm text-white/80 leading-relaxed mb-6">
+                  {workshopAndStoreSection.workshop?.desc}
+                </p>
+              </div>
+              <div>
+                {activeClowayModel ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openClowayWithPrompt(
+                        workshopAndStoreSection.workshop?.whatsappMsg ||
+                          'Olá! Preciso de orçamento na Oficina Náutica.'
+                      )
+                    }
+                    className="px-7 py-3.5 rounded-full border-2 border-[#00A6DF] hover:bg-[#00A6DF] text-white text-xs sm:text-sm font-extrabold transition cursor-pointer"
+                  >
+                    {workshopAndStoreSection.workshop?.ctaText || 'Solicite um orçamento'}
+                  </button>
+                ) : (
+                  <a
+                    href={getWhatsAppLink(workshopAndStoreSection.workshop?.whatsappMsg)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border-2 border-[#00A6DF] hover:bg-[#00A6DF] text-white text-xs sm:text-sm font-extrabold transition"
+                  >
+                    <i className="fab fa-whatsapp text-base"></i>
+                    {workshopAndStoreSection.workshop?.ctaText || 'Solicite um orçamento'}
+                  </a>
+                )}
+              </div>
+            </div>
+
+            {/* Loja Náutica Card */}
+            <div className="lg:col-span-7 bg-[#0B1F3F] rounded-[32px] border border-[#00A6DF]/30 overflow-hidden shadow-2xl flex flex-col justify-between p-6 sm:p-8">
+              <div>
+                <div className="relative h-60 rounded-[22px] overflow-hidden border border-white/15 mb-6">
+                  <img
+                    src={workshopAndStoreSection.store?.img || '/images/galeria/foto-14.jpg'}
+                    alt={workshopAndStoreSection.store?.title || 'Loja Náutica'}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/5 border border-[#FFDD00]/40 text-[#FFDD00] text-[10px] font-extrabold uppercase tracking-wider mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FFDD00]" />
+                  {workshopAndStoreSection.store?.badge || 'LOJA NÁUTICA'}
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                  Equipe seu barco{' '}
+                  <span className="text-[#FFDD00]">antes de navegar</span>
+                </h3>
+                <p className="text-sm text-white/80 leading-relaxed mb-5">
+                  {workshopAndStoreSection.store?.desc}
+                </p>
+
+                {/* Grid de 2 colunas com os itens da loja no estilo exato do print */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                  {(workshopAndStoreSection.store?.items || []).map((item, i) => (
+                    <div
+                      key={i}
+                      className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0E264D] border border-[#00A6DF]/35 text-xs sm:text-sm font-bold text-white"
+                    >
+                      <span className="w-2 h-2 rounded-full bg-[#FFDD00] shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                {activeClowayModel ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openClowayWithPrompt(
+                        workshopAndStoreSection.store?.whatsappMsg ||
+                          'Olá! Quero consultar itens e estoque da Loja Náutica.'
+                      )
+                    }
+                    className="marina-btn-sun px-7 py-3.5 text-xs sm:text-sm"
+                  >
+                    <i className="fas fa-shopping-bag mr-2"></i>
+                    {workshopAndStoreSection.store?.ctaText || 'Consulte itens e estoque'}
+                  </button>
+                ) : (
+                  <a
+                    href={getWhatsAppLink(workshopAndStoreSection.store?.whatsappMsg)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="marina-btn-sun px-7 py-3.5 text-xs sm:text-sm"
+                  >
+                    <i className="fab fa-whatsapp mr-2 text-base"></i>
+                    {workshopAndStoreSection.store?.ctaText || 'Consulte itens e estoque'}
                   </a>
                 )}
               </div>

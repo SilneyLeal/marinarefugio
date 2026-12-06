@@ -19,27 +19,107 @@ export const DEFAULT_SITE_DATA = {
   header: {
     ctaText: 'Falar no WhatsApp',
     navLinks: [
-      { label: 'A Marina', href: '#sobre' },
+      { label: 'O que Oferecemos', href: '#servicos' },
       { label: 'Guarda Náutica', href: '#nautica' },
-      { label: 'Espaço Eventos', href: '#eventos' },
-      { label: 'Modalidades', href: '#planos' },
+      { label: 'Oficina & Loja', href: '#oficina-loja' },
+      { label: 'Eventos', href: '#eventos' },
       { label: 'Fotos', href: '#fotos' },
       { label: 'Vídeos & TV', href: '#videos' },
       { label: 'Blog', href: '#blog' },
     ],
   },
   hero: {
-    badgeTop: 'PORTO ALEGRE • ORLA DO RIO GUAÍBA • ÁREA DE PRESERVAÇÃO',
-    titleLine1: 'Onde o Guaíba encontra',
-    titleLine2: 'a tranquilidade em família!',
+    badgeTop: 'PORTO ALEGRE • PASSEIOS DE LANCHA • GUARDA • EVENTOS • LOJA & OFICINA',
+    titleLine1: 'Passeio de lancha no Guaíba,',
+    titleLine2: 'lazer, eventos e estrutura completa!',
     description:
-      'Natureza, tranquilidade e good vibes na sua segunda casa à beira-rio. Estrutura completa de guarda náutica para lanchas, jet skis e motorhomes, planos diaristas e locação de espaço para eventos inesquecíveis ao pôr do sol.',
-    ctaText: 'Consultar Vaga ou Diária',
+      'Veja Porto Alegre de outro ângulo! Faça um passeio de lancha pelo Rio Guaíba, comemore seu evento à beira-rio, conte com nossa oficina de manutenção de barcos, loja náutica completa e guarda segura em ambiente familiar.',
+    ctaText: 'Consultar Passeio de Lancha',
     secondaryCtaText: 'Orçar Espaço para Evento',
     bgImage: '/images/galeria/foto-09.jpg',
     quoteLine1: 'Mais do que uma marina, uma verdadeira segunda casa.',
     quoteLine2: 'O pôr do sol mais bonito do Guaíba em clima familiar.',
     avatars: ['/images/cliente3.webp', '/images/cliente2.webp', '/images/cliente1.webp'],
+  },
+  servicesShowcase: {
+    subtitleTop: 'Tudo em um só lugar à beira do Rio Guaíba',
+    titleMain: 'O que a Marina Refúgio oferece',
+    description:
+      'Escolha o que você precisa hoje e fale direto com nossa equipe pelo WhatsApp para consultar saídas, datas, serviços ou estoque.',
+    items: [
+      {
+        id: 'passeio',
+        badge: 'PASSEIO NO GUAÍBA',
+        title: 'Passeio de Lancha em Porto Alegre',
+        desc: 'Veja a cidade de outro ângulo! Navegue pelas águas e ilhas do Rio Guaíba com conforto, segurança e o pôr do sol mais bonito da região.',
+        img: '/images/galeria/foto-25.jpg',
+        ctaText: 'Consulte saídas e valores',
+        whatsappMsg:
+          'Olá! Quero saber mais sobre os horários, valores e disponibilidade para o Passeio de Lancha no Guaíba!',
+      },
+      {
+        id: 'eventos',
+        badge: 'ESPAÇO PARA EVENTOS',
+        title: 'Seu Evento à Beira do Guaíba',
+        desc: 'Um espaço arborizado e exclusivo de frente para o rio para aniversários, casamentos, festas de 15 anos e confraternizações.',
+        img: '/images/galeria/foto-35.jpg',
+        ctaText: 'Consulte datas e condições',
+        whatsappMsg:
+          'Olá! Gostaria de consultar datas e condições para locação do Espaço para Eventos da Marina Refúgio.',
+      },
+      {
+        id: 'oficina',
+        badge: 'OFICINA NÁUTICA',
+        title: 'Manutenção de Barcos',
+        desc: 'Deixe sua embarcação sempre pronta para navegar. Conte com os serviços especializados da oficina própria dentro da Marina.',
+        img: '/images/galeria/foto-19.jpg',
+        ctaText: 'Solicite um orçamento',
+        whatsappMsg:
+          'Olá! Gostaria de solicitar um orçamento de manutenção / serviços na Oficina Náutica da Marina Refúgio.',
+      },
+      {
+        id: 'loja',
+        badge: 'LOJA NÁUTICA',
+        title: 'Loja com Acessórios',
+        desc: 'Equipe seu barco antes de navegar: coletes salva-vidas, boias, cordas, âncoras, tampões e materiais de segurança.',
+        img: '/images/galeria/foto-14.jpg',
+        ctaText: 'Consulte itens e estoque',
+        whatsappMsg:
+          'Olá! Quero consultar itens disponíveis e estoque na Loja Náutica da Marina Refúgio.',
+      },
+    ],
+  },
+  workshopAndStoreSection: {
+    subtitleTop: 'Estrutura completa para quem navega',
+    titleMain: 'Oficina & Loja Náutica',
+    description:
+      'Tudo o que o seu barco precisa dentro da própria Marina Refúgio, para você não perder tempo e navegar com segurança máxima.',
+    workshop: {
+      badge: 'OFICINA NÁUTICA',
+      title: 'Manutenção de barcos',
+      desc: 'Conheça os serviços da oficina da Marina. Revisão, ajustes e cuidados técnicos para manter sua lancha ou jet ski sempre em dia.',
+      img: '/images/galeria/foto-19.jpg',
+      ctaText: 'Solicite um orçamento',
+      whatsappMsg:
+        'Olá! Preciso de atendimento na Oficina Náutica para manutenção da minha embarcação.',
+    },
+    store: {
+      badge: 'LOJA NÁUTICA',
+      title: 'Equipe seu barco antes de navegar',
+      desc: 'Acessórios e itens obrigatórios de salvatagem e ancoragem disponíveis na Marina para sua comodidade.',
+      img: '/images/galeria/foto-14.jpg',
+      ctaText: 'Consulte itens e estoque',
+      items: [
+        'Coletes salva-vidas',
+        'Boias',
+        'Cordas',
+        'Âncoras',
+        'Tampões',
+        'Materiais de segurança',
+      ],
+      whatsappMsg:
+        'Olá! Gostaria de consultar preços e estoque de acessórios na Loja Náutica da Marina Refúgio.',
+    },
   },
   about: {
     subtitleTop: 'Natureza, Tranquilidade & Good Vibes',
@@ -648,6 +728,27 @@ export function loadSiteData() {
             : DEFAULT_SITE_DATA.header.navLinks,
       },
       hero: { ...DEFAULT_SITE_DATA.hero, ...(parsed.hero || {}) },
+      servicesShowcase: {
+        ...DEFAULT_SITE_DATA.servicesShowcase,
+        ...(parsed.servicesShowcase || {}),
+        items:
+          Array.isArray(parsed.servicesShowcase?.items) &&
+          parsed.servicesShowcase.items.length > 0
+            ? parsed.servicesShowcase.items
+            : DEFAULT_SITE_DATA.servicesShowcase.items,
+      },
+      workshopAndStoreSection: {
+        ...DEFAULT_SITE_DATA.workshopAndStoreSection,
+        ...(parsed.workshopAndStoreSection || {}),
+        workshop: {
+          ...DEFAULT_SITE_DATA.workshopAndStoreSection.workshop,
+          ...(parsed.workshopAndStoreSection?.workshop || {}),
+        },
+        store: {
+          ...DEFAULT_SITE_DATA.workshopAndStoreSection.store,
+          ...(parsed.workshopAndStoreSection?.store || {}),
+        },
+      },
       about: { ...DEFAULT_SITE_DATA.about, ...(parsed.about || {}) },
       nauticalSection: {
         ...DEFAULT_SITE_DATA.nauticalSection,

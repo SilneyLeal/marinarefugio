@@ -1,18 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react'
 
 const QUICK_REPLIES = [
-  '⚓ Consultar Vaga Náutica (Lancha/Jet/Motorhome)',
-  '🌅 Quero usar como Diarista / Day Use',
-  '🥂 Orçar Espaço para Casamento ou Evento',
-  '📍 Onde fica e como agendar visita?',
+  '🛥️ Passeio de Lancha no Guaíba',
+  '🛒 Loja Náutica e Acessórios',
+  '🔧 Manutenção / Oficina Náutica',
+  '🥂 Espaço para Casamento ou Evento',
+  '⚓ Guarda Náutica / Diarista',
 ]
 
 const INTEREST_OPTIONS = [
-  { id: 'Guarda de Lancha / Barco', label: '🛥️ Guarda de Lancha ou Barco' },
-  { id: 'Guarda de Jet Ski', label: '🌊 Guarda de Jet Ski' },
-  { id: 'Vaga para Motorhome', label: '🚐 Espaço para Motorhome' },
-  { id: 'Diarista / Acesso Individual', label: '☀️ Plano Diarista / Day Use' },
+  { id: 'Passeio de Lancha no Guaíba', label: '🛥️ Passeio de Lancha no Guaíba' },
+  { id: 'Loja Náutica (Acessórios)', label: '🛒 Loja Náutica (Coletes, Boias, Âncoras...)' },
+  { id: 'Oficina / Manutenção de Barco', label: '🔧 Oficina / Manutenção de Barcos' },
   { id: 'Locação para Evento', label: '🥂 Locação para Evento (Casamento/Festa/Corp)' },
+  { id: 'Guarda de Lancha / Jet Ski / Motorhome', label: '⚓ Guarda Náutica ou Diarista' },
 ]
 
 const PERIOD_OPTIONS = [
@@ -199,6 +200,46 @@ export default function ClowayWidget({ isOpen, onOpen, onClose, initialContext, 
     }
 
     const lower = cleanText.toLowerCase()
+
+    if (lower.includes('passeio')) {
+      pushAiReply(
+        'O **Passeio de Lancha no Guaíba** saindo da Marina Refúgio é uma experiência incrível para ver Porto Alegre de outro ângulo! 🛥️🌅\n\nQuer consultar as saídas disponíveis e valores?',
+        {
+          stepOptions: ['Passeio de Lancha no Guaíba'],
+        }
+      )
+      setBookingStep('ASK_INTEREST')
+      return
+    }
+
+    if (
+      lower.includes('loja') ||
+      lower.includes('acessório') ||
+      lower.includes('colete') ||
+      lower.includes('boia') ||
+      lower.includes('âncora') ||
+      lower.includes('estoque')
+    ) {
+      pushAiReply(
+        'Na **Loja Náutica da Marina Refúgio** você equipa seu barco antes de navegar com: **Coletes salva-vidas, Boias, Cordas, Âncoras, Tampões e Materiais de segurança**! 🛒⚓\n\nQuer consultar disponibilidade e preços no estoque?',
+        {
+          stepOptions: ['Loja Náutica (Acessórios)'],
+        }
+      )
+      setBookingStep('ASK_INTEREST')
+      return
+    }
+
+    if (lower.includes('oficina') || lower.includes('manutenção') || lower.includes('revisão')) {
+      pushAiReply(
+        'Contamos com **Oficina Náutica própria dentro da Marina** para manutenção e cuidados com seu barco! 🔧🛥️\n\nVamos solicitar um orçamento com nossa equipe?',
+        {
+          stepOptions: ['Oficina / Manutenção de Barco'],
+        }
+      )
+      setBookingStep('ASK_INTEREST')
+      return
+    }
 
     if (
       lower.includes('lancha') ||
