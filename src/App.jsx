@@ -377,24 +377,26 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => switchModel(false)}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer whitespace-nowrap ${
                   !isClowayModel
                     ? 'bg-[#FFDD00] text-[#0B1F3F] shadow'
                     : 'bg-white/10 text-white/75 hover:bg-white/20'
                 }`}
               >
-                Modelo 1: WhatsApp Direto (Sem Cloway)
+                <span className="sm:hidden">Modelo 1: WhatsApp</span>
+                <span className="hidden sm:inline">Modelo 1: WhatsApp Direto (Sem Cloway)</span>
               </button>
               <button
                 type="button"
                 onClick={() => switchModel(true)}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer whitespace-nowrap ${
                   isClowayModel
                     ? 'bg-[#00A6DF] text-white shadow ring-2 ring-[#FFDD00]'
                     : 'bg-white/10 text-white/75 hover:bg-white/20'
                 }`}
               >
-                Modelo 2: Com IA {assistantName} (/cloway)
+                <span className="sm:hidden">Modelo 2: Com IA (/cloway)</span>
+                <span className="hidden sm:inline">Modelo 2: Com IA {assistantName} (/cloway)</span>
               </button>
               {isAdminSession && (
                 <button
@@ -537,9 +539,11 @@ export default function App() {
         {/* Hero Center Content */}
         <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-8 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight leading-[1.06] text-[#0B1F3F]">
-              <span className="block">{hero.titleLine1}</span>
-              <span className="marina-gradient-ocean font-serif-editorial italic font-normal text-5xl sm:text-6xl lg:text-[4.5rem]">
+            <h1 className="font-extrabold tracking-tight leading-[1.08] text-[#0B1F3F]">
+              <span className="block text-[1.48rem] min-[390px]:text-[1.65rem] sm:text-5xl lg:text-[3.5rem] tracking-[-0.02em]">
+                {hero.titleLine1}
+              </span>
+              <span className="marina-gradient-ocean font-serif-editorial italic font-normal text-[2.15rem] min-[390px]:text-[2.4rem] sm:text-6xl lg:text-[4.5rem] leading-[1.04]">
                 {hero.titleLine2}
               </span>
             </h1>
