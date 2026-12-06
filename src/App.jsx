@@ -1731,11 +1731,21 @@ export default function App() {
           subtitle={footer.sandBannerSubtitle || 'PASSE O MOUSE OU TOQUE NAS AREIAS DO GUAÍBA'}
         />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-4 flex flex-wrap items-center justify-between gap-4 text-[11px] text-white/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-4 pb-16 sm:pb-4 sm:pr-60 lg:pr-64 flex flex-col sm:flex-row flex-wrap items-center justify-between gap-2 sm:gap-4 text-[11px] text-white/45 text-center sm:text-left">
           <span>
             © {new Date().getFullYear()} {footer.companyName} — Todos os direitos reservados.
           </span>
-          <span>{footer.companyLocation}</span>
+          <span className="text-white/40">
+            Desenvolvido por{' '}
+            <a
+              href="https://infonewscomunicacao.com.br/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-white/55 hover:text-white/90 transition-colors underline decoration-white/20 underline-offset-2"
+            >
+              Info News Comunicação
+            </a>
+          </span>
         </div>
       </footer>
 
