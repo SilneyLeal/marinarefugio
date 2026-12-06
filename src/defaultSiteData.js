@@ -48,16 +48,6 @@ export const DEFAULT_SITE_DATA = {
       'Escolha o que você precisa hoje e fale direto com nossa equipe pelo WhatsApp para consultar saídas, datas, serviços ou estoque.',
     items: [
       {
-        id: 'passeio',
-        badge: 'PASSEIO NO GUAÍBA',
-        title: 'Passeio de Lancha em Porto Alegre',
-        desc: 'Veja a cidade de outro ângulo! Navegue pelas águas e ilhas do Rio Guaíba com conforto, segurança e o pôr do sol mais bonito da região.',
-        img: '/images/galeria/foto-25.jpg',
-        ctaText: 'Consulte saídas e valores',
-        whatsappMsg:
-          'Olá! Quero saber mais sobre os horários, valores e disponibilidade para o Passeio de Lancha no Guaíba!',
-      },
-      {
         id: 'eventos',
         badge: 'ESPAÇO PARA EVENTOS',
         title: 'Seu Evento à Beira do Guaíba',
@@ -86,6 +76,16 @@ export const DEFAULT_SITE_DATA = {
         ctaText: 'Consulte itens e estoque',
         whatsappMsg:
           'Olá! Quero consultar itens disponíveis e estoque na Loja Náutica da Marina Refúgio.',
+      },
+      {
+        id: 'passeio',
+        badge: 'PASSEIO NO GUAÍBA',
+        title: 'Passeio de Lancha em Porto Alegre',
+        desc: 'Veja a cidade de outro ângulo! Navegue pelas águas e ilhas do Rio Guaíba com conforto, segurança e o pôr do sol mais bonito da região.',
+        img: '/images/galeria/foto-29.jpg',
+        ctaText: 'Consulte saídas e valores',
+        whatsappMsg:
+          'Olá! Quero saber mais sobre os horários, valores e disponibilidade para o Passeio de Lancha no Guaíba!',
       },
     ],
   },
