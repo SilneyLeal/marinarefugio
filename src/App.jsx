@@ -539,11 +539,11 @@ export default function App() {
         {/* Hero Center Content */}
         <div className="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-8 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <h1 className="font-extrabold tracking-tight leading-[1.08] text-[#0B1F3F]">
-              <span className="block text-[1.48rem] min-[390px]:text-[1.65rem] sm:text-5xl lg:text-[3.5rem] tracking-[-0.02em]">
+            <h1 className="font-extrabold tracking-tight leading-[1.04] text-[#0B1F3F]">
+              <span className="block text-[1.48rem] min-[390px]:text-[1.65rem] sm:text-[2.5rem] lg:text-[2.65rem] xl:text-[3.05rem] tracking-[-0.02em] leading-[1.08]">
                 {hero.titleLine1}
               </span>
-              <span className="marina-gradient-ocean font-serif-editorial italic font-normal text-[2.15rem] min-[390px]:text-[2.4rem] sm:text-6xl lg:text-[4.5rem] leading-[1.04]">
+              <span className="marina-gradient-ocean !block font-serif-editorial italic font-normal text-[2.15rem] min-[390px]:text-[2.4rem] sm:text-[3.1rem] lg:text-[3.35rem] xl:text-[3.85rem] leading-[1.02] mt-0.5">
                 {hero.titleLine2}
               </span>
             </h1>
