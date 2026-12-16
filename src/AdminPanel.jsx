@@ -743,19 +743,280 @@ export default function AdminPanel({
                         })
                       }}
                       className="w-full px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                      placeholder="Descrição comercial"
                     />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={srv.img || ''}
+                          onChange={(e) => {
+                            const next = [...siteData.servicesShowcase.items]
+                            next[idx] = { ...next[idx], img: e.target.value }
+                            setSiteData({
+                              ...siteData,
+                              servicesShowcase: { ...siteData.servicesShowcase, items: next },
+                            })
+                          }}
+                          className="flex-1 px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                          placeholder="URL da Foto"
+                        />
+                        <label className="px-3 py-2 rounded-xl bg-[#00A6DF] text-white text-xs font-bold cursor-pointer shrink-0">
+                          Foto
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) =>
+                              handleImageFileUpload(e.target.files?.[0], (dataUrl) => {
+                                const next = [...siteData.servicesShowcase.items]
+                                next[idx] = { ...next[idx], img: dataUrl }
+                                setSiteData({
+                                  ...siteData,
+                                  servicesShowcase: { ...siteData.servicesShowcase, items: next },
+                                })
+                              })
+                            }
+                          />
+                        </label>
+                      </div>
+                      <input
+                        type="text"
+                        value={srv.whatsappMsg || ''}
+                        onChange={(e) => {
+                          const next = [...siteData.servicesShowcase.items]
+                          next[idx] = { ...next[idx], whatsappMsg: e.target.value }
+                          setSiteData({
+                            ...siteData,
+                            servicesShowcase: { ...siteData.servicesShowcase, items: next },
+                          })
+                        }}
+                        className="px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                        placeholder="Mensagem pré-preenchida no WhatsApp"
+                      />
+                    </div>
                   </div>
                 ))}
               </div>
 
-              {/* Loja Náutica Items */}
+              {/* Oficina Náutica */}
               <div className="p-4 rounded-2xl bg-[#071429] border border-[#00A6DF]/30 space-y-3">
                 <h3 className="text-sm font-extrabold text-[#00A6DF]">
-                  Itens da Loja Náutica (1 por linha)
+                  Oficina Náutica (Manutenção de Barcos)
                 </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <input
+                    type="text"
+                    value={siteData.workshopAndStoreSection?.workshop?.badge || ''}
+                    onChange={(e) =>
+                      setSiteData({
+                        ...siteData,
+                        workshopAndStoreSection: {
+                          ...siteData.workshopAndStoreSection,
+                          workshop: {
+                            ...siteData.workshopAndStoreSection?.workshop,
+                            badge: e.target.value,
+                          },
+                        },
+                      })
+                    }
+                    className="px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                    placeholder="Selo (OFICINA NÁUTICA)"
+                  />
+                  <input
+                    type="text"
+                    value={siteData.workshopAndStoreSection?.workshop?.title || ''}
+                    onChange={(e) =>
+                      setSiteData({
+                        ...siteData,
+                        workshopAndStoreSection: {
+                          ...siteData.workshopAndStoreSection,
+                          workshop: {
+                            ...siteData.workshopAndStoreSection?.workshop,
+                            title: e.target.value,
+                          },
+                        },
+                      })
+                    }
+                    className="px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                    placeholder="Título"
+                  />
+                  <input
+                    type="text"
+                    value={siteData.workshopAndStoreSection?.workshop?.ctaText || ''}
+                    onChange={(e) =>
+                      setSiteData({
+                        ...siteData,
+                        workshopAndStoreSection: {
+                          ...siteData.workshopAndStoreSection,
+                          workshop: {
+                            ...siteData.workshopAndStoreSection?.workshop,
+                            ctaText: e.target.value,
+                          },
+                        },
+                      })
+                    }
+                    className="px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                    placeholder="Texto do Botão"
+                  />
+                </div>
                 <textarea
-                  rows={6}
-                  value={(siteData.workshopAndStoreSection?.store?.items || []).join('\n')}
+                  rows={2}
+                  value={siteData.workshopAndStoreSection?.workshop?.desc || ''}
+                  onChange={(e) =>
+                    setSiteData({
+                      ...siteData,
+                      workshopAndStoreSection: {
+                        ...siteData.workshopAndStoreSection,
+                        workshop: {
+                          ...siteData.workshopAndStoreSection?.workshop,
+                          desc: e.target.value,
+                        },
+                      },
+                    })
+                  }
+                  className="w-full px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                  placeholder="Descrição da Oficina"
+                />
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={siteData.workshopAndStoreSection?.workshop?.img || ''}
+                    onChange={(e) =>
+                      setSiteData({
+                        ...siteData,
+                        workshopAndStoreSection: {
+                          ...siteData.workshopAndStoreSection,
+                          workshop: {
+                            ...siteData.workshopAndStoreSection?.workshop,
+                            img: e.target.value,
+                          },
+                        },
+                      })
+                    }
+                    className="flex-1 px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                    placeholder="Foto da Oficina"
+                  />
+                  <label className="px-3 py-2 rounded-xl bg-[#00A6DF] text-white text-xs font-bold cursor-pointer shrink-0">
+                    Upload Foto
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) =>
+                        handleImageFileUpload(e.target.files?.[0], (dataUrl) =>
+                          setSiteData({
+                            ...siteData,
+                            workshopAndStoreSection: {
+                              ...siteData.workshopAndStoreSection,
+                              workshop: {
+                                ...siteData.workshopAndStoreSection?.workshop,
+                                img: dataUrl,
+                              },
+                            },
+                          })
+                        )
+                      }
+                    />
+                  </label>
+                </div>
+              </div>
+
+              {/* Loja Náutica (Foto + Categorias + Itens) */}
+              <div className="p-4 rounded-2xl bg-[#071429] border border-[#00A6DF]/30 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-sm font-extrabold text-[#00A6DF]">
+                    Loja Náutica — Foto, Categorias e Produtos
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSiteData({
+                        ...siteData,
+                        workshopAndStoreSection: {
+                          ...siteData.workshopAndStoreSection,
+                          store: {
+                            ...siteData.workshopAndStoreSection?.store,
+                            categories: [
+                              ...(siteData.workshopAndStoreSection?.store?.categories || []),
+                              { name: 'Nova Categoria', items: ['Novo Produto'] },
+                            ],
+                          },
+                        },
+                      })
+                    }
+                    className="px-3 py-1.5 rounded-full bg-[#FFDD00] text-[#0B1F3F] text-xs font-extrabold cursor-pointer"
+                  >
+                    + Adicionar Categoria
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={siteData.workshopAndStoreSection?.store?.img || ''}
+                      onChange={(e) =>
+                        setSiteData({
+                          ...siteData,
+                          workshopAndStoreSection: {
+                            ...siteData.workshopAndStoreSection,
+                            store: {
+                              ...siteData.workshopAndStoreSection?.store,
+                              img: e.target.value,
+                            },
+                          },
+                        })
+                      }
+                      className="flex-1 px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                      placeholder="Foto da Loja"
+                    />
+                    <label className="px-3 py-2 rounded-xl bg-[#00A6DF] text-white text-xs font-bold cursor-pointer shrink-0">
+                      Upload Foto
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) =>
+                          handleImageFileUpload(e.target.files?.[0], (dataUrl) =>
+                            setSiteData({
+                              ...siteData,
+                              workshopAndStoreSection: {
+                                ...siteData.workshopAndStoreSection,
+                                store: {
+                                  ...siteData.workshopAndStoreSection?.store,
+                                  img: dataUrl,
+                                },
+                              },
+                            })
+                          )
+                        }
+                      />
+                    </label>
+                  </div>
+                  <input
+                    type="text"
+                    value={siteData.workshopAndStoreSection?.store?.ctaText || ''}
+                    onChange={(e) =>
+                      setSiteData({
+                        ...siteData,
+                        workshopAndStoreSection: {
+                          ...siteData.workshopAndStoreSection,
+                          store: {
+                            ...siteData.workshopAndStoreSection?.store,
+                            ctaText: e.target.value,
+                          },
+                        },
+                      })
+                    }
+                    className="px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                    placeholder="Texto do Botão da Loja"
+                  />
+                </div>
+
+                <textarea
+                  rows={2}
+                  value={siteData.workshopAndStoreSection?.store?.desc || ''}
                   onChange={(e) =>
                     setSiteData({
                       ...siteData,
@@ -763,13 +1024,90 @@ export default function AdminPanel({
                         ...siteData.workshopAndStoreSection,
                         store: {
                           ...siteData.workshopAndStoreSection?.store,
-                          items: e.target.value.split('\n'),
+                          desc: e.target.value,
                         },
                       },
                     })
                   }
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                  className="w-full px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                  placeholder="Descrição da Loja Náutica"
                 />
+
+                <div className="space-y-3">
+                  {(siteData.workshopAndStoreSection?.store?.categories || []).map((cat, cIdx) => (
+                    <div
+                      key={cIdx}
+                      className="p-3.5 rounded-xl bg-[#0B1F3F] border border-white/10 space-y-2"
+                    >
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          value={cat.name}
+                          onChange={(e) => {
+                            const next = [...siteData.workshopAndStoreSection.store.categories]
+                            next[cIdx] = { ...next[cIdx], name: e.target.value }
+                            setSiteData({
+                              ...siteData,
+                              workshopAndStoreSection: {
+                                ...siteData.workshopAndStoreSection,
+                                store: {
+                                  ...siteData.workshopAndStoreSection.store,
+                                  categories: next,
+                                },
+                              },
+                            })
+                          }}
+                          className="flex-1 px-3 py-1.5 rounded-lg bg-[#071429] border border-white/15 text-xs font-bold text-[#FFDD00]"
+                          placeholder="Nome da Categoria"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const next = siteData.workshopAndStoreSection.store.categories.filter(
+                              (_, i) => i !== cIdx
+                            )
+                            setSiteData({
+                              ...siteData,
+                              workshopAndStoreSection: {
+                                ...siteData.workshopAndStoreSection,
+                                store: {
+                                  ...siteData.workshopAndStoreSection.store,
+                                  categories: next,
+                                },
+                              },
+                            })
+                          }}
+                          className="px-2.5 py-1.5 rounded-lg bg-red-500/20 text-red-300 text-xs cursor-pointer"
+                        >
+                          Remover
+                        </button>
+                      </div>
+                      <textarea
+                        rows={3}
+                        value={(cat.items || []).join('\n')}
+                        onChange={(e) => {
+                          const next = [...siteData.workshopAndStoreSection.store.categories]
+                          next[cIdx] = {
+                            ...next[cIdx],
+                            items: e.target.value.split('\n'),
+                          }
+                          setSiteData({
+                            ...siteData,
+                            workshopAndStoreSection: {
+                              ...siteData.workshopAndStoreSection,
+                              store: {
+                                ...siteData.workshopAndStoreSection.store,
+                                categories: next,
+                              },
+                            },
+                          })
+                        }}
+                        className="w-full px-3 py-2 rounded-lg bg-[#071429] border border-white/15 text-xs text-white"
+                        placeholder="1 produto por linha"
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           )}
@@ -1890,6 +2228,47 @@ export default function AdminPanel({
                   />
                 </div>
               ))}
+
+              {/* Localização e Google Maps */}
+              <div className="p-4 rounded-2xl bg-[#071429] border border-[#00A6DF]/30 space-y-3">
+                <h3 className="text-sm font-extrabold text-[#00A6DF]">
+                  Localização & Mapa do Google Maps
+                </h3>
+                {(siteData.locationSection?.items || []).map((loc, idx) => (
+                  <div key={idx} className="space-y-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <input
+                        type="text"
+                        value={loc.address || ''}
+                        onChange={(e) => {
+                          const next = [...siteData.locationSection.items]
+                          next[idx] = { ...next[idx], address: e.target.value }
+                          setSiteData({
+                            ...siteData,
+                            locationSection: { ...siteData.locationSection, items: next },
+                          })
+                        }}
+                        className="px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                        placeholder="Endereço exibido no card"
+                      />
+                      <input
+                        type="text"
+                        value={loc.mapQuery || ''}
+                        onChange={(e) => {
+                          const next = [...siteData.locationSection.items]
+                          next[idx] = { ...next[idx], mapQuery: e.target.value }
+                          setSiteData({
+                            ...siteData,
+                            locationSection: { ...siteData.locationSection, items: next },
+                          })
+                        }}
+                        className="px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
+                        placeholder="Busca exata do pino no Google Maps"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 
