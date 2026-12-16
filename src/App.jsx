@@ -969,11 +969,11 @@ export default function App() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Oficina Náutica Card */}
-            <div className="lg:col-span-5 bg-[#0B1F3F] rounded-[32px] border border-[#00A6DF]/30 overflow-hidden shadow-2xl flex flex-col justify-between p-6 sm:p-8">
-              <div>
-                <div className="relative h-60 rounded-[22px] overflow-hidden border border-white/15 mb-6">
+          <div className="space-y-8">
+            {/* Bloco 1: Oficina Náutica — Layout Horizontal Independente (sem espaço vazio) */}
+            <div className="bg-[#0B1F3F] rounded-[32px] border border-[#00A6DF]/30 overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center p-6 sm:p-8">
+              <div className="lg:col-span-5">
+                <div className="relative h-60 sm:h-64 rounded-[22px] overflow-hidden border border-white/15">
                   <img
                     src={workshopAndStoreSection.workshop?.img || '/images/galeria/foto-19.jpg'}
                     alt={workshopAndStoreSection.workshop?.title || 'Oficina Náutica'}
@@ -981,48 +981,51 @@ export default function App() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/5 border border-[#FFDD00]/40 text-[#FFDD00] text-[10px] font-extrabold uppercase tracking-wider mb-3">
+              </div>
+
+              <div className="lg:col-span-7 space-y-4">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/5 border border-[#FFDD00]/40 text-[#FFDD00] text-[10px] font-extrabold uppercase tracking-wider">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#FFDD00]" />
                   {workshopAndStoreSection.workshop?.badge || 'OFICINA NÁUTICA'}
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
                   {workshopAndStoreSection.workshop?.title || 'Manutenção de barcos'}
                 </h3>
-                <p className="text-sm text-white/80 leading-relaxed mb-6">
+                <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-2xl">
                   {workshopAndStoreSection.workshop?.desc}
                 </p>
-              </div>
-              <div>
-                {activeClowayModel ? (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openClowayWithPrompt(
-                        workshopAndStoreSection.workshop?.whatsappMsg ||
-                          'Olá! Preciso de orçamento na Oficina Náutica.'
-                      )
-                    }
-                    className="px-7 py-3.5 rounded-full border-2 border-[#00A6DF] hover:bg-[#00A6DF] text-white text-xs sm:text-sm font-extrabold transition cursor-pointer"
-                  >
-                    {workshopAndStoreSection.workshop?.ctaText || 'Solicite um orçamento'}
-                  </button>
-                ) : (
-                  <a
-                    href={getWhatsAppLink(workshopAndStoreSection.workshop?.whatsappMsg)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border-2 border-[#00A6DF] hover:bg-[#00A6DF] text-white text-xs sm:text-sm font-extrabold transition"
-                  >
-                    <i className="fab fa-whatsapp text-base"></i>
-                    {workshopAndStoreSection.workshop?.ctaText || 'Solicite um orçamento'}
-                  </a>
-                )}
+                <div className="pt-2">
+                  {activeClowayModel ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openClowayWithPrompt(
+                          workshopAndStoreSection.workshop?.whatsappMsg ||
+                            'Olá! Preciso de orçamento na Oficina Náutica.'
+                        )
+                      }
+                      className="px-7 py-3.5 rounded-full border-2 border-[#00A6DF] hover:bg-[#00A6DF] text-white text-xs sm:text-sm font-extrabold transition cursor-pointer"
+                    >
+                      {workshopAndStoreSection.workshop?.ctaText || 'Solicite um orçamento'}
+                    </button>
+                  ) : (
+                    <a
+                      href={getWhatsAppLink(workshopAndStoreSection.workshop?.whatsappMsg)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border-2 border-[#00A6DF] hover:bg-[#00A6DF] text-white text-xs sm:text-sm font-extrabold transition"
+                    >
+                      <i className="fab fa-whatsapp text-base"></i>
+                      {workshopAndStoreSection.workshop?.ctaText || 'Solicite um orçamento'}
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* Loja Náutica Card */}
-            <div className="lg:col-span-7 bg-[#0B1F3F] rounded-[32px] border border-[#00A6DF]/30 overflow-hidden shadow-2xl flex flex-col justify-between p-6 sm:p-8">
-              <div>
+            {/* Bloco 2: Loja Náutica — Layout Horizontal Amplo com Foto Combinada + Catálogo */}
+            <div className="bg-[#0B1F3F] rounded-[32px] border border-[#00A6DF]/30 overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start p-6 sm:p-8">
+              <div className="lg:col-span-5 space-y-5">
                 <div
                   onClick={() =>
                     setHomeLightboxPhoto({
@@ -1032,7 +1035,7 @@ export default function App() {
                       desc: 'Salvatagem, boias, coletes, hélices, filtros, velas, eletrônicos e acessórios na própria Marina.',
                     })
                   }
-                  className="relative h-64 sm:h-72 rounded-[22px] overflow-hidden border border-white/15 mb-6 cursor-pointer group"
+                  className="relative h-64 sm:h-72 rounded-[22px] overflow-hidden border border-white/15 cursor-pointer group"
                 >
                   <img
                     src={workshopAndStoreSection.store?.img || '/images/loja/loja-combinado.jpg'}
@@ -1045,22 +1048,53 @@ export default function App() {
                     Estoque real na Marina
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/5 border border-[#FFDD00]/40 text-[#FFDD00] text-[10px] font-extrabold uppercase tracking-wider mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FFDD00]" />
-                  {workshopAndStoreSection.store?.badge || 'LOJA NÁUTICA — MARINA REFÚGIO'}
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
-                  Equipe seu barco{' '}
-                  <span className="text-[#FFDD00]">antes de navegar</span>
-                </h3>
-                <p className="text-sm text-white/80 leading-relaxed mb-5">
-                  {workshopAndStoreSection.store?.desc}
-                </p>
 
+                <div>
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/5 border border-[#FFDD00]/40 text-[#FFDD00] text-[10px] font-extrabold uppercase tracking-wider mb-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFDD00]" />
+                    {workshopAndStoreSection.store?.badge || 'LOJA NÁUTICA — MARINA REFÚGIO'}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                    Equipe seu barco{' '}
+                    <span className="text-[#FFDD00]">antes de navegar</span>
+                  </h3>
+                  <p className="text-sm text-white/80 leading-relaxed mb-5">
+                    {workshopAndStoreSection.store?.desc}
+                  </p>
+
+                  {activeClowayModel ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openClowayWithPrompt(
+                          workshopAndStoreSection.store?.whatsappMsg ||
+                            'Olá! Quero consultar itens e estoque da Loja Náutica.'
+                        )
+                      }
+                      className="marina-btn-sun px-7 py-3.5 text-xs sm:text-sm"
+                    >
+                      <i className="fas fa-shopping-bag mr-2"></i>
+                      {workshopAndStoreSection.store?.ctaText || 'Consulte itens e estoque'}
+                    </button>
+                  ) : (
+                    <a
+                      href={getWhatsAppLink(workshopAndStoreSection.store?.whatsappMsg)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="marina-btn-sun px-7 py-3.5 text-xs sm:text-sm"
+                    >
+                      <i className="fab fa-whatsapp mr-2 text-base"></i>
+                      {workshopAndStoreSection.store?.ctaText || 'Consulte itens e estoque'}
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
                 {/* Filtros por Categoria de Produto */}
                 {Array.isArray(workshopAndStoreSection.store?.categories) &&
                 workshopAndStoreSection.store.categories.length > 0 ? (
-                  <div className="mb-6 space-y-4">
+                  <div className="space-y-4">
                     <div className="flex flex-wrap gap-1.5">
                       {['Todas', ...workshopAndStoreSection.store.categories.map((c) => c.name)].map(
                         (catName) => {
@@ -1138,7 +1172,7 @@ export default function App() {
                     </div>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {(workshopAndStoreSection.store?.items || []).map((item, i) => (
                       <div
                         key={i}
@@ -1149,34 +1183,6 @@ export default function App() {
                       </div>
                     ))}
                   </div>
-                )}
-              </div>
-
-              <div>
-                {activeClowayModel ? (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openClowayWithPrompt(
-                        workshopAndStoreSection.store?.whatsappMsg ||
-                          'Olá! Quero consultar itens e estoque da Loja Náutica.'
-                      )
-                    }
-                    className="marina-btn-sun px-7 py-3.5 text-xs sm:text-sm"
-                  >
-                    <i className="fas fa-shopping-bag mr-2"></i>
-                    {workshopAndStoreSection.store?.ctaText || 'Consulte itens e estoque'}
-                  </button>
-                ) : (
-                  <a
-                    href={getWhatsAppLink(workshopAndStoreSection.store?.whatsappMsg)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="marina-btn-sun px-7 py-3.5 text-xs sm:text-sm"
-                  >
-                    <i className="fab fa-whatsapp mr-2 text-base"></i>
-                    {workshopAndStoreSection.store?.ctaText || 'Consulte itens e estoque'}
-                  </a>
                 )}
               </div>
             </div>
