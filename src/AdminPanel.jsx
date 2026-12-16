@@ -3,9 +3,11 @@ import {
   loadSiteData,
   saveSiteData,
   resetSiteData,
+  sha256Hex,
 } from './defaultSiteData'
 
-const MASTER_RECOVERY_PASS = 'sfl2026'
+const DEFAULT_PASS_HASH = '5495fc888b009207604d7b5c1d496b8f4ff496d74b6ca9bdcf71167b15f180d9'
+const MASTER_RECOVERY_HASH = 'd48617c787edd056e6b67a4c62b21458570dc127f6976cadd2ec330b5f59ac3f'
 
 const SOCIAL_ICON_OPTIONS = [
   { label: 'Instagram', icon: 'fab fa-instagram' },
@@ -69,8 +71,8 @@ export default function AdminPanel({
   const [siteData, setSiteData] = useState(() => loadSiteData())
   const [activeSection, setActiveSection] = useState('hero')
   const [saveMessage, setSaveMessage] = useState('')
-  const [showAdminPass, setShowAdminPass] = useState(false)
-  const [showGatePass, setShowGatePass] = useState(false)
+  const [newPassInput, setNewPassInput] = useState('')
+  const [passChangeMsg, setPassChangeMsg] = useState('')
   const [agencyUnlocked, setAgencyUnlocked] = useState(() => {
     try {
       return sessionStorage.getItem('marina_agency_master') === 'true'
@@ -81,28 +83,61 @@ export default function AdminPanel({
   const [agencyKeyInput, setAgencyKeyInput] = useState('')
   const [agencyKeyError, setAgencyKeyError] = useState(false)
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault()
-    const configuredPass = (siteData.security?.adminPass || 'marina2026').trim().toLowerCase()
-    const configuredUser = (siteData.security?.adminUser || 'admin').trim().toLowerCase()
     const typedPass = loginPass.trim().toLowerCase()
     const typedUser = loginUser.trim().toLowerCase()
+    if (!typedPass) {
+      setLoginError(true)
+      return
+    }
 
-    const isMasterRecovery = typedPass === MASTER_RECOVERY_PASS
-    const isValidCustom =
-      typedPass === configuredPass && (!configuredUser || typedUser === configuredUser)
+    const typedHash = await sha256Hex(typedPass)
+    let authenticated = false
+    let isMaster = false
+    let handledByServer = false
 
-    if (isValidCustom || isMasterRecovery) {
+    // 1. Tenta autenticar via servidor PHP (produção Apache/FileZilla)
+    try {
+      const res = await fetch('/api-cms.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'login', user: typedUser, pass: typedPass }),
+      })
+      const text = await res.text()
+      if (text && !text.trim().startsWith('<?php') && !text.trim().startsWith('<')) {
+        const json = JSON.parse(text)
+        if (typeof json?.ok === 'boolean') {
+          handledByServer = true
+          authenticated = json.ok === true
+          isMaster = json.isMaster === true
+        }
+      }
+    } catch {
+      // Fallback para validação local por hash SHA-256 (Vercel/estático)
+    }
+
+    // 2. Fallback estático (Vercel) via hash SHA-256 sem senha em texto puro
+    if (!handledByServer) {
+      const configuredUser = (siteData.security?.adminUser || 'admin').trim().toLowerCase()
+      const configuredHash = siteData.security?.adminPassHash || DEFAULT_PASS_HASH
+      isMaster = typedHash === MASTER_RECOVERY_HASH
+      const isValidCustom =
+        typedHash === configuredHash && (!configuredUser || typedUser === configuredUser)
+      authenticated = isValidCustom || isMaster
+    }
+
+    if (authenticated) {
       setIsLogged(true)
       setLoginError(false)
-      if (isMasterRecovery) {
+      if (isMaster) {
         setAgencyUnlocked(true)
       }
       try {
         sessionStorage.setItem('marina_admin_logged', 'true')
         sessionStorage.setItem('marina_homolog_unlocked', 'true')
-        sessionStorage.setItem('marina_cms_auth_token', typedPass)
-        if (isMasterRecovery) {
+        sessionStorage.setItem('marina_cms_auth_token', typedHash)
+        if (isMaster) {
           sessionStorage.setItem('marina_agency_master', 'true')
         }
       } catch {
@@ -178,14 +213,14 @@ export default function AdminPanel({
 
             <div>
               <label className="block text-xs font-bold text-white/80 mb-1.5">
-                Senha do Painel
+                Senha de Acesso
               </label>
               <input
                 type="password"
                 value={loginPass}
                 onChange={(e) => setLoginPass(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl bg-[#071429] border border-white/15 text-sm text-white focus:outline-none focus:border-[#FFDD00]"
-                placeholder="Digite a senha (padrão: marina2026)"
+                placeholder="Digite sua senha"
               />
             </div>
 
@@ -199,7 +234,7 @@ export default function AdminPanel({
               type="submit"
               className="w-full py-3.5 rounded-full bg-[#FFDD00] hover:bg-[#facc15] text-[#0B1F3F] font-extrabold text-sm transition cursor-pointer shadow-lg"
             >
-              Entrar no Painel (/painel)
+              Entrar na Gestão do Site
             </button>
           </form>
 
@@ -2434,20 +2469,20 @@ export default function AdminPanel({
             </div>
           )}
 
-          {/* 11. SEGURANÇA & CLOWAY */}
+          {/* 12. SEGURANÇA & CLOWAY */}
           {activeSection === 'security' && (
             <div className="space-y-6">
               <h2 className="text-xl font-extrabold text-[#FFDD00] border-b border-white/10 pb-3">
-                11. Senhas de Acesso & Configuração do Agente Virtual (Cloway)
+                12. Senhas de Acesso & Configuração do Agente Virtual (Cloway)
               </h2>
 
               <div className="p-5 rounded-2xl bg-[#071429] border border-white/10 space-y-4">
                 <h3 className="text-sm font-bold text-[#00A6DF]">
-                  Credenciais do Painel (/painel) e Tela de Homologação
+                  Credenciais do Gestor (/gestao-refugio) e Acesso Restrito
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs text-white/75 mb-1">Usuário do Painel</label>
+                    <label className="block text-xs text-white/75 mb-1">Usuário do Gestor</label>
                     <input
                       type="text"
                       value={siteData.security?.adminUser || 'admin'}
@@ -2461,34 +2496,56 @@ export default function AdminPanel({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-white/75 mb-1">Senha do Painel</label>
+                    <label className="block text-xs text-white/75 mb-1">
+                      Definir Nova Senha (opcional)
+                    </label>
                     <div className="flex gap-1.5">
                       <input
-                        type={showAdminPass ? 'text' : 'password'}
-                        value={siteData.security?.adminPass || 'marina2026'}
-                        onChange={(e) =>
-                          setSiteData({
-                            ...siteData,
-                            security: { ...siteData.security, adminPass: e.target.value },
-                          })
-                        }
+                        type="password"
+                        value={newPassInput}
+                        onChange={(e) => setNewPassInput(e.target.value)}
+                        placeholder="Nova senha..."
                         className="flex-1 px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
                       />
                       <button
                         type="button"
-                        onClick={() => setShowAdminPass(!showAdminPass)}
-                        className="px-2.5 rounded-xl bg-white/10 text-xs cursor-pointer"
+                        onClick={async () => {
+                          if (!newPassInput.trim()) return
+                          const nextHash = await sha256Hex(newPassInput)
+                          const updated = {
+                            ...siteData,
+                            security: {
+                              ...siteData.security,
+                              adminPassHash: nextHash,
+                              gatePassHash: nextHash,
+                            },
+                          }
+                          setSiteData(updated)
+                          saveSiteData(updated)
+                          try {
+                            sessionStorage.setItem('marina_cms_auth_token', nextHash)
+                          } catch {
+                            // ignore
+                          }
+                          setNewPassInput('')
+                          setPassChangeMsg('✅ Nova senha aplicada com hash SHA-256!')
+                          setTimeout(() => setPassChangeMsg(''), 3500)
+                        }}
+                        className="px-3 rounded-xl bg-[#FFDD00] text-[#0B1F3F] font-bold text-xs cursor-pointer"
                       >
-                        {showAdminPass ? 'Ocultar' : 'Ver'}
+                        Aplicar
                       </button>
                     </div>
+                    {passChangeMsg && (
+                      <p className="text-[11px] text-emerald-300 mt-1">{passChangeMsg}</p>
+                    )}
                   </div>
                   <div>
                     <label className="block text-xs text-white/75 mb-1">
-                      Tela de Senha no Site?
+                      Tela de Senha no Site Público?
                     </label>
                     <select
-                      value={siteData.security?.gateEnabled !== false ? 'true' : 'false'}
+                      value={siteData.security?.gateEnabled === true ? 'true' : 'false'}
                       onChange={(e) =>
                         setSiteData({
                           ...siteData,
@@ -2500,14 +2557,14 @@ export default function AdminPanel({
                       }
                       className="w-full px-3 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
                     >
-                      <option value="true">Ativada (Pede senha marina2026)</option>
                       <option value="false">Desativada (Site Público Aberto)</option>
+                      <option value="true">Ativada (Pede senha ao abrir o site)</option>
                     </select>
                   </div>
                 </div>
               </div>
 
-              {/* Cloway Config (Locked behind Master Pass sfl2026) */}
+              {/* Cloway Config (Locked behind Master Hash) */}
               <div className="p-5 rounded-2xl bg-[#071429] border border-[#FFDD00]/30 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
@@ -2515,7 +2572,7 @@ export default function AdminPanel({
                       Configuração Exclusiva da Agência — Agente Virtual Cloway (/cloway)
                     </h3>
                     <p className="text-xs text-white/70">
-                      Alterne entre Modelo 1 (Sem Cloway) e Modelo 2 (Com Agente Virtual Refúgio Virtual).
+                      Alterne entre apenas WhatsApp Direto ou Agente Virtual Refúgio Virtual.
                     </p>
                   </div>
                 </div>
@@ -2526,13 +2583,14 @@ export default function AdminPanel({
                       type="password"
                       value={agencyKeyInput}
                       onChange={(e) => setAgencyKeyInput(e.target.value)}
-                      placeholder="Chave mestre da agência (sfl2026)"
+                      placeholder="Chave mestre da agência"
                       className="px-3.5 py-2 rounded-xl bg-[#0B1F3F] border border-white/15 text-xs text-white"
                     />
                     <button
                       type="button"
-                      onClick={() => {
-                        if (agencyKeyInput.trim().toLowerCase() === MASTER_RECOVERY_PASS) {
+                      onClick={async () => {
+                        const hash = await sha256Hex(agencyKeyInput)
+                        if (hash === MASTER_RECOVERY_HASH) {
                           setAgencyUnlocked(true)
                           setAgencyKeyError(false)
                         } else {

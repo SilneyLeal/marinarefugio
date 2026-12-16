@@ -1,20 +1,21 @@
-import React, { useState, useEffect } from 'react'
-import AdminPanel from './AdminPanel'
-import ClowayWidget from './ClowayWidget'
+import React, { useState, useEffect, Suspense } from 'react'
 import BlogPage from './BlogPage'
 import PhotosPage from './PhotosPage'
 import VideosPage from './VideosPage'
 import SandParticleFooter from './SandParticleFooter'
-import { loadSiteData, syncFromPhpServer } from './defaultSiteData'
+import { loadSiteData, syncFromPhpServer, sha256Hex } from './defaultSiteData'
 
-const ACCESS_CODE = 'marina2026'
-const MASTER_RECOVERY_CODE = 'sfl2026'
+const AdminPanel = React.lazy(() => import('./AdminPanel'))
+const ClowayWidget = React.lazy(() => import('./ClowayWidget'))
+
+const DEFAULT_GATE_HASH = '5495fc888b009207604d7b5c1d496b8f4ff496d74b6ca9bdcf71167b15f180d9'
+const MASTER_RECOVERY_HASH = 'd48617c787edd056e6b67a4c62b21458570dc127f6976cadd2ec330b5f59ac3f'
 
 export default function App() {
   const getInitialRoute = () => {
     const path = window.location.pathname.toLowerCase()
     const search = window.location.search.toLowerCase()
-    if (path === '/painel' || path.startsWith('/painel/') || search.includes('painel')) {
+    if (path === '/gestao-refugio' || path.startsWith('/gestao-refugio/')) {
       return 'admin'
     }
     if (path === '/fotos' || path.startsWith('/fotos/') || search.includes('fotos')) {
@@ -92,7 +93,7 @@ export default function App() {
     setCurrentRoute(route)
     const targetUrl =
       route === 'admin'
-        ? '/painel'
+        ? '/gestao-refugio'
         : route === 'photos'
         ? '/fotos'
         : route === 'videos'
@@ -131,38 +132,40 @@ export default function App() {
   const activeClowayModel =
     clowayMode === 'PRODUCAO_API' || (clowayMode === 'DEMO_COMERCIAL' && isClowayModel)
 
-  // 1. Route: /painel
+  // 1. Route: /gestao-refugio (carregado sob demanda via React.lazy)
   if (currentRoute === 'admin') {
     return (
-      <AdminPanel
-        onBackToSite={() => {
-          setSiteData(loadSiteData())
-          navigateTo('home')
-        }}
-        onGoToBlog={() => {
-          setSiteData(loadSiteData())
-          navigateTo('blog')
-        }}
-        onGoToPhotos={() => {
-          setSiteData(loadSiteData())
-          navigateTo('photos')
-        }}
-        onGoToVideos={() => {
-          setSiteData(loadSiteData())
-          navigateTo('videos')
-        }}
-      />
+      <Suspense fallback={<div className="min-h-screen bg-[#071429]" />}>
+        <AdminPanel
+          onBackToSite={() => {
+            setSiteData(loadSiteData())
+            navigateTo('home')
+          }}
+          onGoToBlog={() => {
+            setSiteData(loadSiteData())
+            navigateTo('blog')
+          }}
+          onGoToPhotos={() => {
+            setSiteData(loadSiteData())
+            navigateTo('photos')
+          }}
+          onGoToVideos={() => {
+            setSiteData(loadSiteData())
+            navigateTo('videos')
+          }}
+        />
+      </Suspense>
     )
   }
 
-  // 2. Homologation Gate (if enabled in /painel)
-  const gateEnabled = siteData.security?.gateEnabled !== false
+  // 2. Homologation Gate (opcional, desativado em produção)
+  const gateEnabled = siteData.security?.gateEnabled === true
   if (gateEnabled && !isUnlocked) {
-    const handleUnlock = (e) => {
+    const handleUnlock = async (e) => {
       e.preventDefault()
-      const configuredGatePass = (siteData.security?.gatePass || ACCESS_CODE).trim().toLowerCase()
-      const typed = passInput.trim().toLowerCase()
-      if (typed === configuredGatePass || typed === MASTER_RECOVERY_CODE) {
+      const typedHash = await sha256Hex(passInput)
+      const configuredHash = siteData.security?.gatePassHash || DEFAULT_GATE_HASH
+      if (typedHash === configuredHash || typedHash === MASTER_RECOVERY_HASH) {
         setIsUnlocked(true)
         setPassError(false)
         try {
@@ -184,11 +187,11 @@ export default function App() {
             className="w-24 h-24 rounded-full bg-white p-1 object-contain mx-auto mb-4 shadow-xl"
           />
           <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFDD00]/15 border border-[#FFDD00]/40 text-[#FFDD00] text-[10px] font-extrabold uppercase tracking-widest mb-2">
-            Ambiente de Homologação • Infonews
+            Ambiente Restrito • Marina Refúgio
           </span>
           <h1 className="text-2xl font-extrabold mb-2">Marina Refúgio</h1>
           <p className="text-xs text-white/75 mb-6 leading-relaxed">
-            Digite a senha de visualização do projeto para acessar o novo site e as galerias de fotos e vídeos.
+            Digite a senha de visualização para acessar o ambiente privado.
           </p>
 
           <form onSubmit={handleUnlock} className="space-y-3">
@@ -196,12 +199,12 @@ export default function App() {
               type="password"
               value={passInput}
               onChange={(e) => setPassInput(e.target.value)}
-              placeholder="Senha de acesso (marina2026)"
+              placeholder="Digite a senha de acesso"
               className="w-full px-4 py-3.5 rounded-full bg-[#071429] border border-white/20 text-center text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#FFDD00]"
             />
             {passError && (
               <p className="text-xs text-red-300 font-semibold">
-                Senha incorreta. Utilize <strong>marina2026</strong>.
+                Senha incorreta. Tente novamente.
               </p>
             )}
             <button type="submit" className="w-full marina-btn-sun py-3.5 text-sm">
@@ -227,13 +230,15 @@ export default function App() {
           onOpenCloway={openClowayWithPrompt}
         />
         {activeClowayModel && (
-          <ClowayWidget
-            isOpen={clowayOpen}
-            onOpen={() => setClowayOpen(true)}
-            onClose={() => setClowayOpen(false)}
-            initialContext={clowayContext}
-            siteData={siteData}
-          />
+          <Suspense fallback={null}>
+            <ClowayWidget
+              isOpen={clowayOpen}
+              onOpen={() => setClowayOpen(true)}
+              onClose={() => setClowayOpen(false)}
+              initialContext={clowayContext}
+              siteData={siteData}
+            />
+          </Suspense>
         )}
       </>
     )
@@ -252,13 +257,15 @@ export default function App() {
           onOpenCloway={openClowayWithPrompt}
         />
         {activeClowayModel && (
-          <ClowayWidget
-            isOpen={clowayOpen}
-            onOpen={() => setClowayOpen(true)}
-            onClose={() => setClowayOpen(false)}
-            initialContext={clowayContext}
-            siteData={siteData}
-          />
+          <Suspense fallback={null}>
+            <ClowayWidget
+              isOpen={clowayOpen}
+              onOpen={() => setClowayOpen(true)}
+              onClose={() => setClowayOpen(false)}
+              initialContext={clowayContext}
+              siteData={siteData}
+            />
+          </Suspense>
         )}
       </>
     )
@@ -277,13 +284,15 @@ export default function App() {
           onOpenCloway={openClowayWithPrompt}
         />
         {activeClowayModel && (
-          <ClowayWidget
-            isOpen={clowayOpen}
-            onOpen={() => setClowayOpen(true)}
-            onClose={() => setClowayOpen(false)}
-            initialContext={clowayContext}
-            siteData={siteData}
-          />
+          <Suspense fallback={null}>
+            <ClowayWidget
+              isOpen={clowayOpen}
+              onOpen={() => setClowayOpen(true)}
+              onClose={() => setClowayOpen(false)}
+              initialContext={clowayContext}
+              siteData={siteData}
+            />
+          </Suspense>
         )}
       </>
     )
@@ -347,11 +356,6 @@ export default function App() {
       navigateTo('blog')
       return
     }
-    if (clean === '/painel') {
-      e.preventDefault()
-      navigateTo('admin')
-      return
-    }
   }
 
   const getWhatsAppLink = (customMsg) =>
@@ -405,7 +409,7 @@ export default function App() {
                   onClick={() => navigateTo('admin')}
                   className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[#FFDD00] text-[11px] font-bold cursor-pointer"
                 >
-                  <i className="fas fa-cog mr-1"></i>/painel
+                  <i className="fas fa-cog mr-1"></i>Gestão
                 </button>
               )}
             </div>
@@ -1867,13 +1871,15 @@ export default function App() {
 
       {/* Floating Cloway AI Widget (when in Modelo 2 — /cloway) */}
       {activeClowayModel && (
-        <ClowayWidget
-          isOpen={clowayOpen}
-          onOpen={() => setClowayOpen(true)}
-          onClose={() => setClowayOpen(false)}
-          initialContext={clowayContext}
-          siteData={siteData}
-        />
+        <Suspense fallback={null}>
+          <ClowayWidget
+            isOpen={clowayOpen}
+            onOpen={() => setClowayOpen(true)}
+            onClose={() => setClowayOpen(false)}
+            initialContext={clowayContext}
+            siteData={siteData}
+          />
+        </Suspense>
       )}
 
       {/* Home Photo Lightbox Modal */}

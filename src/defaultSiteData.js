@@ -1,20 +1,31 @@
 export const STORAGE_KEY = 'marina_refugio_cms_data_v1'
 
+export async function sha256Hex(str) {
+  const clean = String(str || '').trim().toLowerCase()
+  const buf = await window.crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(clean)
+  )
+  return Array.from(new Uint8Array(buf))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+}
+
 export const DEFAULT_SITE_DATA = {
   whatsappNumber: '5551999009900',
   security: {
     adminUser: 'admin',
-    adminPass: 'marina2026',
-    gateEnabled: true,
-    gatePass: 'marina2026',
+    adminPassHash: '5495fc888b009207604d7b5c1d496b8f4ff496d74b6ca9bdcf71167b15f180d9',
+    gateEnabled: false,
+    gatePassHash: '5495fc888b009207604d7b5c1d496b8f4ff496d74b6ca9bdcf71167b15f180d9',
   },
   clowayConfig: {
-    mode: 'DEMO_COMERCIAL', // 'DEMO_COMERCIAL' | 'PRODUCAO_API' | 'DESATIVADO'
+    mode: 'DESATIVADO', // 'DEMO_COMERCIAL' | 'PRODUCAO_API' | 'DESATIVADO'
     assistantName: 'Refúgio Virtual',
     apiUrl: 'https://api.cloway.com.br/v1',
     tenantId: '',
     licenseKey: '',
-    showModelSwitcher: true,
+    showModelSwitcher: false,
   },
   header: {
     ctaText: 'Falar no WhatsApp',
@@ -854,18 +865,21 @@ export function loadSiteData() {
 
 export function saveSiteData(data) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
-    const authToken =
-      sessionStorage.getItem('marina_cms_auth_token') ||
-      data?.security?.adminPass ||
-      'marina2026'
+    const cleanData = JSON.parse(JSON.stringify(data || {}))
+    if (cleanData.security) {
+      delete cleanData.security.adminPass
+      delete cleanData.security.gatePass
+      delete cleanData.security.newAdminPass
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanData))
+    const authToken = sessionStorage.getItem('marina_cms_auth_token') || ''
     fetch('/api-cms.php', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'X-CMS-Auth': authToken,
       },
-      body: JSON.stringify(data),
+      body: JSON.stringify(cleanData),
     }).catch(() => {})
     return true
   } catch {
@@ -876,7 +890,7 @@ export function saveSiteData(data) {
 export function resetSiteData() {
   try {
     localStorage.removeItem(STORAGE_KEY)
-    const authToken = sessionStorage.getItem('marina_cms_auth_token') || 'marina2026'
+    const authToken = sessionStorage.getItem('marina_cms_auth_token') || ''
     fetch('/api-cms.php', {
       method: 'POST',
       headers: {

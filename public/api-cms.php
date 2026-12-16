@@ -1,8 +1,8 @@
 <?php
 /**
- * Marina Refúgio — Persistência Flat-File JSON Blindada para o Painel CMS (/painel)
+ * Marina Refúgio — Persistência Flat-File JSON Blindada para o Gestor (/gestao-refugio)
  * Compatível com qualquer hospedagem PHP (Apache / cPanel / FileZilla) sem precisar de banco MySQL.
- * Inclui validação de chave de autenticação (X-CMS-Auth), limite de payload e ocultação de credenciais no GET público.
+ * Validação 100% via hash SHA-256 no servidor (zero senhas em texto puro).
  */
 
 header('Content-Type: application/json; charset=utf-8');
@@ -11,7 +11,6 @@ header('X-Frame-Options: SAMEORIGIN');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 
-// Restringe CORS apenas ao próprio domínio quando em produção
 $origin = isset($_SERVER['HTTP_ORIGIN']) ? $_SERVER['HTTP_ORIGIN'] : '';
 $host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '';
 if ($origin && (strpos($origin, $host) !== false || strpos($origin, 'localhost') !== false)) {
@@ -27,10 +26,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 $dataFile = __DIR__ . '/dados-site.json';
 $authFile = __DIR__ . '/.cms-auth.json';
-$defaultPassHash = hash('sha256', 'marina2026');
-$masterPassHash  = hash('sha256', 'sfl2026');
+$defaultPassHash = '5495fc888b009207604d7b5c1d496b8f4ff496d74b6ca9bdcf71167b15f180d9';
+$masterPassHash  = 'd48617c787edd056e6b67a4c62b21458570dc127f6976cadd2ec330b5f59ac3f';
 
-// Função auxiliar para obter o hash atual da senha do admin
 function getStoredPassHash($authFile, $defaultPassHash) {
     if (file_exists($authFile)) {
         $raw = @file_get_contents($authFile);
@@ -42,14 +40,36 @@ function getStoredPassHash($authFile, $defaultPassHash) {
     return $defaultPassHash;
 }
 
-// GET: Retorna os dados públicos do site gravados no servidor (sem expor adminPass ou licenseKey)
+function getStoredUser($dataFile) {
+    if (file_exists($dataFile)) {
+        $raw = @file_get_contents($dataFile);
+        $json = @json_decode($raw, true);
+        if (is_array($json) && !empty($json['security']['adminUser'])) {
+            return strtolower(trim($json['security']['adminUser']));
+        }
+    }
+    return 'admin';
+}
+
+function normalizeTokenToHash($token) {
+    $clean = strtolower(trim((string)$token));
+    if (preg_match('/^[a-f0-9]{64}$/', $clean)) {
+        return $clean;
+    }
+    return hash('sha256', $clean);
+}
+
+// GET: Retorna os dados públicos do site gravados no servidor (sem expor hashes ou chaves)
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     if (file_exists($dataFile)) {
         $content = @file_get_contents($dataFile);
         $decoded = @json_decode($content, true);
         if (is_array($decoded)) {
-            if (isset($decoded['security']['adminPass'])) {
+            if (isset($decoded['security'])) {
                 unset($decoded['security']['adminPass']);
+                unset($decoded['security']['adminPassHash']);
+                unset($decoded['security']['gatePass']);
+                unset($decoded['security']['gatePassHash']);
             }
             if (isset($decoded['clowayConfig']['licenseKey'])) {
                 unset($decoded['clowayConfig']['licenseKey']);
@@ -62,9 +82,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     exit;
 }
 
-// POST: Exige cabeçalho X-CMS-Auth válido para salvar ou resetar
+// POST: Login, Salvamento e Reset
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Limite de segurança de 6MB no payload para evitar abuso de disco
     $rawInput = file_get_contents('php://input', false, null, 0, 6 * 1024 * 1024);
     $decoded = json_decode($rawInput, true);
 
@@ -74,17 +93,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    $providedPass = isset($_SERVER['HTTP_X_CMS_AUTH']) ? trim(strtolower($_SERVER['HTTP_X_CMS_AUTH'])) : '';
-    $providedHash = hash('sha256', $providedPass);
-    $storedHash   = getStoredPassHash($authFile, $defaultPassHash);
+    $storedHash = getStoredPassHash($authFile, $defaultPassHash);
 
-    if ($providedPass === '' || ($providedHash !== $storedHash && $providedHash !== $masterPassHash)) {
+    // Ação de Login dedicada no servidor
+    if (isset($decoded['action']) && $decoded['action'] === 'login') {
+        $typedUser = isset($decoded['user']) ? strtolower(trim($decoded['user'])) : '';
+        $typedPass = isset($decoded['pass']) ? strtolower(trim($decoded['pass'])) : '';
+        $providedHash = normalizeTokenToHash($typedPass);
+        $storedUser = getStoredUser($dataFile);
+
+        $isMaster = hash_equals($masterPassHash, $providedHash);
+        $isValidUser = ($storedUser === '' || $typedUser === $storedUser);
+        $isValidCustom = $isValidUser && hash_equals($storedHash, $providedHash);
+
+        if ($typedPass !== '' && ($isValidCustom || $isMaster)) {
+            echo json_encode(['ok' => true, 'isMaster' => $isMaster]);
+            exit;
+        }
+
+        usleep(400000);
         http_response_code(401);
-        echo json_encode(['ok' => false, 'error' => 'Não autorizado. Faça login novamente no /painel.']);
+        echo json_encode(['ok' => false, 'error' => 'Credenciais inválidas']);
         exit;
     }
 
-    // Se vier com { "action": "reset" }, remove o arquivo customizado para voltar ao padrão original
+    // Demais ações exigem cabeçalho X-CMS-Auth válido
+    $providedToken = isset($_SERVER['HTTP_X_CMS_AUTH']) ? $_SERVER['HTTP_X_CMS_AUTH'] : '';
+    $providedHash = normalizeTokenToHash($providedToken);
+
+    if (
+        trim((string)$providedToken) === '' ||
+        (!hash_equals($storedHash, $providedHash) && !hash_equals($masterPassHash, $providedHash))
+    ) {
+        usleep(400000);
+        http_response_code(401);
+        echo json_encode(['ok' => false, 'error' => 'Não autorizado. Faça login novamente.']);
+        exit;
+    }
+
     if (isset($decoded['action']) && $decoded['action'] === 'reset') {
         if (file_exists($dataFile)) {
             @unlink($dataFile);
@@ -93,18 +139,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    // Se o usuário alterou a senha do painel, atualiza o hash em .cms-auth.json e não deixa em texto puro no JSON público
-    if (!empty($decoded['security']['adminPass'])) {
-        $newPassClean = trim(strtolower($decoded['security']['adminPass']));
+    // Se o gestor definiu uma nova senha via hash SHA-256, atualiza .cms-auth.json
+    if (!empty($decoded['security']['adminPassHash']) && preg_match('/^[a-f0-9]{64}$/', strtolower($decoded['security']['adminPassHash']))) {
         @file_put_contents(
             $authFile,
-            json_encode(['passHash' => hash('sha256', $newPassClean)], JSON_PRETTY_PRINT),
+            json_encode(['passHash' => strtolower($decoded['security']['adminPassHash'])], JSON_PRETTY_PRINT),
             LOCK_EX
         );
-        unset($decoded['security']['adminPass']);
     }
 
-    // Grava o JSON formatado no servidor com trava de escrita (LOCK_EX)
+    // Nunca grava senhas em texto puro dentro de dados-site.json
+    if (isset($decoded['security'])) {
+        unset($decoded['security']['adminPass']);
+        unset($decoded['security']['gatePass']);
+        unset($decoded['security']['newAdminPass']);
+    }
+
     $written = file_put_contents(
         $dataFile,
         json_encode($decoded, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),

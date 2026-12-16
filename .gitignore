@@ -6,5 +6,6 @@ Logo/
 *.docx
 CORES.jpg
 *.log
+*.zip
 .DS_Store
 *.local

@@ -1,0 +1,36 @@
+# Configuração Apache Blindada para Hospedagem via FileZilla (cPanel / HostGator / Hostinger / Locaweb)
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Bloqueia acesso direto a arquivos internos de credenciais ou configuração
+  RewriteRule ^\.cms-auth\.json$ - [F,L]
+
+  # Permite acesso direto aos arquivos públicos (llms.txt, llms-full.txt, robots.txt, sitemap.xml), imagens e vídeos
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-l
+
+  # Redireciona rotas como /gestao-refugio, /blog, /fotos, /videos e /cloway para o index.html (SPA React)
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Protege arquivos ocultos e arquivo de hash de senha
+<FilesMatch "^(\.htaccess|\.htpasswd|\.cms-auth\.json)$">
+  Require all denied
+</FilesMatch>
+
+# Headers de Segurança Blindados e UTF-8 para LLMs
+<IfModule mod_headers.c>
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=(self)"
+</IfModule>
+
+AddDefaultCharset UTF-8
+AddType "text/plain; charset=utf-8" .txt

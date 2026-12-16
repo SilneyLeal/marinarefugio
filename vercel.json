@@ -21,8 +21,8 @@
     }
   ],
   "rewrites": [
-    { "source": "/painel", "destination": "/index.html" },
-    { "source": "/painel/(.*)", "destination": "/index.html" },
+    { "source": "/gestao-refugio", "destination": "/index.html" },
+    { "source": "/gestao-refugio/(.*)", "destination": "/index.html" },
     { "source": "/cloway", "destination": "/index.html" },
     { "source": "/cloway/(.*)", "destination": "/index.html" },
     { "source": "/blog", "destination": "/index.html" },
