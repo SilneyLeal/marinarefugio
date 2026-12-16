@@ -45,6 +45,7 @@ export default function App() {
   // Interactive states on Home
   const [carouselIdx, setCarouselIdx] = useState(0)
   const [activePlanIdx, setActivePlanIdx] = useState(0)
+  const [activeStoreCategory, setActiveStoreCategory] = useState('Todas')
   const [homeLightboxPhoto, setHomeLightboxPhoto] = useState(null)
   const [homeModalVideo, setHomeModalVideo] = useState(null)
   const [selectedPost, setSelectedPost] = useState(null)
@@ -1022,17 +1023,31 @@ export default function App() {
             {/* Loja Náutica Card */}
             <div className="lg:col-span-7 bg-[#0B1F3F] rounded-[32px] border border-[#00A6DF]/30 overflow-hidden shadow-2xl flex flex-col justify-between p-6 sm:p-8">
               <div>
-                <div className="relative h-60 rounded-[22px] overflow-hidden border border-white/15 mb-6">
+                <div
+                  onClick={() =>
+                    setHomeLightboxPhoto({
+                      src: workshopAndStoreSection.store?.img || '/images/loja/loja-combinado.jpg',
+                      title: 'Loja Náutica — Estoque Real Marina Refúgio',
+                      category: 'Loja Náutica',
+                      desc: 'Salvatagem, boias, coletes, hélices, filtros, velas, eletrônicos e acessórios na própria Marina.',
+                    })
+                  }
+                  className="relative h-64 sm:h-72 rounded-[22px] overflow-hidden border border-white/15 mb-6 cursor-pointer group"
+                >
                   <img
-                    src={workshopAndStoreSection.store?.img || '/images/galeria/foto-14.jpg'}
+                    src={workshopAndStoreSection.store?.img || '/images/loja/loja-combinado.jpg'}
                     alt={workshopAndStoreSection.store?.title || 'Loja Náutica'}
                     loading="lazy"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
+                  <span className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-[#071429]/85 backdrop-blur-sm border border-white/20 text-white text-[10px] font-bold flex items-center gap-1.5">
+                    <i className="fas fa-expand-alt text-[#FFDD00]"></i>
+                    Estoque real na Marina
+                  </span>
                 </div>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/5 border border-[#FFDD00]/40 text-[#FFDD00] text-[10px] font-extrabold uppercase tracking-wider mb-3">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#FFDD00]" />
-                  {workshopAndStoreSection.store?.badge || 'LOJA NÁUTICA'}
+                  {workshopAndStoreSection.store?.badge || 'LOJA NÁUTICA — MARINA REFÚGIO'}
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
                   Equipe seu barco{' '}
@@ -1042,18 +1057,99 @@ export default function App() {
                   {workshopAndStoreSection.store?.desc}
                 </p>
 
-                {/* Grid de 2 colunas com os itens da loja no estilo exato do print */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-                  {(workshopAndStoreSection.store?.items || []).map((item, i) => (
-                    <div
-                      key={i}
-                      className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0E264D] border border-[#00A6DF]/35 text-xs sm:text-sm font-bold text-white"
-                    >
-                      <span className="w-2 h-2 rounded-full bg-[#FFDD00] shrink-0" />
-                      <span>{item}</span>
+                {/* Filtros por Categoria de Produto */}
+                {Array.isArray(workshopAndStoreSection.store?.categories) &&
+                workshopAndStoreSection.store.categories.length > 0 ? (
+                  <div className="mb-6 space-y-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {['Todas', ...workshopAndStoreSection.store.categories.map((c) => c.name)].map(
+                        (catName) => {
+                          const isActive = activeStoreCategory === catName
+                          return (
+                            <button
+                              key={catName}
+                              type="button"
+                              onClick={() => setActiveStoreCategory(catName)}
+                              className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition cursor-pointer ${
+                                isActive
+                                  ? 'bg-[#FFDD00] text-[#0B1F3F] shadow'
+                                  : 'bg-[#0E264D] text-white/80 hover:bg-[#173F78] border border-white/10'
+                              }`}
+                            >
+                              {catName}
+                            </button>
+                          )
+                        }
+                      )}
                     </div>
-                  ))}
-                </div>
+
+                    <div className="space-y-4">
+                      {workshopAndStoreSection.store.categories
+                        .filter(
+                          (cat) =>
+                            activeStoreCategory === 'Todas' || cat.name === activeStoreCategory
+                        )
+                        .map((cat) => (
+                          <div key={cat.name} className="space-y-2">
+                            <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#00A6DF] flex items-center gap-2">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#00A6DF]" />
+                              {cat.name}
+                            </h4>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              {(cat.items || []).map((item, i) =>
+                                activeClowayModel ? (
+                                  <button
+                                    key={i}
+                                    type="button"
+                                    onClick={() =>
+                                      openClowayWithPrompt(
+                                        `Olá! Gostaria de consultar preço e estoque na Loja Náutica para: ${item}.`
+                                      )
+                                    }
+                                    className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#0E264D] hover:bg-[#173F78] border border-[#00A6DF]/30 hover:border-[#FFDD00]/60 text-xs font-bold text-white transition cursor-pointer text-left"
+                                  >
+                                    <span className="flex items-center gap-2">
+                                      <span className="w-1.5 h-1.5 rounded-full bg-[#FFDD00] shrink-0" />
+                                      {item}
+                                    </span>
+                                    <i className="fas fa-chevron-right text-[10px] text-[#00A6DF]"></i>
+                                  </button>
+                                ) : (
+                                  <a
+                                    key={i}
+                                    href={getWhatsAppLink(
+                                      `Olá! Vi no site da Marina Refúgio e gostaria de consultar preço e estoque na Loja Náutica para: ${item}.`
+                                    )}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#0E264D] hover:bg-[#173F78] border border-[#00A6DF]/30 hover:border-[#FFDD00]/60 text-xs font-bold text-white transition"
+                                  >
+                                    <span className="flex items-center gap-2">
+                                      <span className="w-1.5 h-1.5 rounded-full bg-[#FFDD00] shrink-0" />
+                                      {item}
+                                    </span>
+                                    <i className="fab fa-whatsapp text-xs text-emerald-400"></i>
+                                  </a>
+                                )
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                    {(workshopAndStoreSection.store?.items || []).map((item, i) => (
+                      <div
+                        key={i}
+                        className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0E264D] border border-[#00A6DF]/35 text-xs sm:text-sm font-bold text-white"
+                      >
+                        <span className="w-2 h-2 rounded-full bg-[#FFDD00] shrink-0" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div>

@@ -218,10 +218,16 @@ export default function ClowayWidget({ isOpen, onOpen, onClose, initialContext, 
       lower.includes('colete') ||
       lower.includes('boia') ||
       lower.includes('âncora') ||
+      lower.includes('gps') ||
+      lower.includes('vhf') ||
+      lower.includes('ecobatímetro') ||
+      lower.includes('bomba') ||
+      lower.includes('capota') ||
+      lower.includes('escada') ||
       lower.includes('estoque')
     ) {
       pushAiReply(
-        'Na **Loja Náutica da Marina Refúgio** você equipa seu barco antes de navegar com: **Coletes salva-vidas, Boias, Cordas, Âncoras, Tampões e Materiais de segurança**! 🛒⚓\n\nQuer consultar disponibilidade e preços no estoque?',
+        'Na **Loja Náutica da Marina Refúgio** temos estoque completo para sua embarcação:\n\n• **Salvatagem:** Coletes salva-vidas, boias e materiais de segurança\n• **Eletrônicos:** Ecobatímetros, GPS, Rádio VHF e luzes de navegação\n• **Hidráulica:** Bombas de porão, bombas elétricas e tampões\n• **Elétrica & Acessórios:** Parte elétrica, capotas, escadas de inox, âncoras, cordas e peças em geral\n\nQual item você gostaria de consultar?',
         {
           stepOptions: ['Loja Náutica (Acessórios)'],
         }
